@@ -77,6 +77,12 @@
   .done{display:none}
   .done.on{display:block}
   .done h3{font-stretch:125%;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1;margin:14px 0 16px}
+  .done .btn{text-align:center;text-decoration:none}
+  .done .addr{text-transform:none;color:var(--cream);font-weight:800}
+  .done .alt{font-size:14px;margin-top:26px;border-top:2px solid var(--cream);padding-top:18px}
+  .done textarea{margin-top:10px;font-size:14px;resize:vertical}
+  .btn-line{display:inline-block;margin-top:10px;font-family:inherit;text-transform:lowercase;cursor:pointer;background:transparent;color:var(--cream);border:2px solid var(--cream);padding:8px 14px;font-size:14px;font-weight:800}
+  .btn-line:hover{background:var(--cream);color:var(--red)}
 
   footer{border-top:3px solid var(--ink);padding:28px 0 40px;font-size:14px;margin-top:120px}
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -176,10 +182,16 @@
           <div class="field"><label class="consent"><input type="checkbox" id="w-ok" required><span>zgadzam się na otrzymywanie od claudii zajac wiadomości e-mail o wolnych terminach i usługach personal stylist. zgodę mogę wycofać w każdej chwili. <em>*</em></span></label><div class="err">zaznacz zgodę, żebym mogła do ciebie napisać</div></div>
           <button class="btn" type="submit">zapisz mnie na listę</button>
         </form>
-        <div class="done" id="done">
-          <span class="num">(gotowe)</span>
-          <h3>dziękuję, jesteś na liście!</h3>
-          <p>napiszę do ciebie, gdy tylko otworzę nowe terminy. do zobaczenia!</p>
+        <div class="done" id="done" tabindex="-1">
+          <span class="num">(jeszcze jeden krok)</span>
+          <h3>wyślij maila, żeby zapisać się na listę</h3>
+          <p>twoje zgłoszenie <strong>nie zostało jeszcze wysłane</strong>. otworzyłam dla ciebie gotową wiadomość do <span class="addr">styling@claudiazajac.com</span>. wystarczy kliknąć „wyślij” w swojej poczcie. dopiero wtedy trafisz na listę.</p>
+          <a class="btn" id="mail-link" href="mailto:styling@claudiazajac.com">otwórz gotowego maila</a>
+          <div class="alt">
+            <p style="margin:0">nie otworzyła się poczta? skopiuj treść poniżej i wyślij ją na <span class="addr">styling@claudiazajac.com</span> z tematem „lista oczekujących”.</p>
+            <textarea id="mail-text" rows="6" readonly aria-label="treść wiadomości do skopiowania"></textarea>
+            <button class="btn-line" type="button" id="copy">skopiuj treść</button>
+          </div>
         </div>
       </div>
     </div>
@@ -196,9 +208,10 @@
 </footer>
 
 <script>
-  // wersja robocza: zapis nie jest jeszcze nigdzie wysyłany.
-  // po wyborze narzędzia do newslettera (np. mailerlite) podepnij tu jego formularz.
+  // tymczasowo: brak narzędzia do newslettera, więc zapis odbywa się mailem na styling@claudiazajac.com.
+  // po wyborze narzędzia (mailerlite lub brevo) podepnij tu jego formularz i przywróć ekran „dziękuję”.
   const f = document.getElementById('waitlist');
+  const TO = 'styling@claudiazajac.com';
   f.addEventListener('submit', e => {
     e.preventDefault();
     let ok = true;
@@ -210,8 +223,36 @@
       if (bad) ok = false;
     });
     if (!ok) { f.querySelector('.field.bad input').focus(); return; }
+
+    const v = n => (f.elements[n].value || '').trim();
+    const subject = 'lista oczekujących: ' + v('name') + ' ' + v('lastname');
+    const body = [
+      'cześć claudia, chcę zapisać się na listę oczekujących.',
+      '',
+      'imię: ' + v('name'),
+      'nazwisko: ' + v('lastname'),
+      'e-mail: ' + v('email'),
+      'stylizacja dla: ' + f.querySelector('input[name=for]:checked').value,
+      'gdzie: ' + v('city'),
+      'co chcę zmienić: ' + (v('message') || '-'),
+      '',
+      'zgadzam się na otrzymywanie wiadomości e-mail o wolnych terminach i usługach personal stylist.'
+    ].join('\n');
+    const href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+    document.getElementById('mail-link').href = href;
+    document.getElementById('mail-text').value = 'temat: ' + subject + '\n\n' + body;
     f.hidden = true;
-    document.getElementById('done').classList.add('on');
+    const done = document.getElementById('done');
+    done.classList.add('on');
+    done.focus();
+    window.location.href = href;
+  });
+  document.getElementById('copy').addEventListener('click', ev => {
+    const t = document.getElementById('mail-text');
+    const ok = () => { ev.target.textContent = 'skopiowano'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok, () => { t.select(); document.execCommand('copy'); ok(); });
+    else { t.select(); document.execCommand('copy'); ok(); }
   });
 </script>
 </body>
