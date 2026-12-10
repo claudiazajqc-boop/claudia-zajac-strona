@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lista oczekujących · claudia zajac · personal stylist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#fdf9f3;--red:#860d16;--red-dark:#6c0a11;--ink:#191919;--muted:#6b6560;--soft:#f3ede4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.55;text-transform:lowercase;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  .wide{font-stretch:125%;font-weight:800;letter-spacing:-.01em;line-height:.95}
+  .num{font-style:italic;font-weight:400}
+  .sq{display:inline-block;width:40px;height:40px;background:var(--ink)}
+
+  header{padding:28px 0 0}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+  .logo{font-size:clamp(44px,8vw,104px);text-decoration:none}
+  .back{font-size:15px;text-decoration:none;border-bottom:2px solid var(--ink);padding:6px 0}
+  .meta{display:flex;justify-content:space-between;font-size:14px;margin-top:18px}
+
+  /* hero */
+  .hero{margin-top:56px}
+  h1{font-size:clamp(44px,7.4vw,100px)}
+  .lead{max-width:600px;font-size:19px;margin-top:28px}
+  .hero-pic{margin-top:56px;background:var(--red);height:clamp(320px,46vw,520px);display:flex;align-items:center;justify-content:center;position:relative}
+  .hero-pic img{display:block;width:clamp(220px,30vw,400px);height:86%;object-fit:cover;object-position:center 30%;border:3px solid var(--ink);filter:grayscale(1);box-shadow:20px 20px 0 rgba(0,0,0,.12)}
+  .hero-pic .sq{position:absolute;right:-32px;bottom:26px}
+  .promo{display:flex;align-items:center;gap:18px;margin-top:28px;border:3px solid var(--red);padding:14px 20px;max-width:600px;font-size:17px}
+  .promo-big{font-size:34px;color:var(--red)}
+  .jump{display:inline-block;margin-top:34px;padding:18px 30px;background:var(--ink);color:var(--cream);text-decoration:none;font-stretch:125%;font-weight:800;font-size:18px}
+  .jump:hover{background:#000}
+
+  /* sekcje */
+  .block{margin-top:120px}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+  h2{font-size:clamp(30px,4.4vw,54px)}
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  .perk{border:3px solid var(--ink);padding:26px}
+  .perk .num{font-size:15px}
+  .perk h3{font-stretch:125%;font-weight:800;font-size:21px;line-height:1.1;margin:10px 0}
+  .perk p{font-size:15px}
+  .services{margin-top:12px}
+  .services div{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid #d8d0c4;align-items:baseline}
+  .services b{font-stretch:125%;font-weight:800;font-size:19px}
+  .services .first{color:var(--red)}
+  .small{font-size:14px;color:var(--muted);margin-top:16px;font-style:italic}
+
+  /* zapis */
+  .signup{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .signup-box{background:var(--red);color:var(--cream);padding:40px}
+  .signup-box .num{font-size:15px}
+  .field{margin-top:18px}
+  label{display:block;font-size:14px;margin-bottom:6px}
+  label em{color:#f3c1c5;font-style:normal}
+  input[type=text],input[type=email],select,textarea{width:100%;font:inherit;padding:13px 14px;border:2px solid var(--ink);background:#fff;border-radius:0;color:var(--ink);text-transform:none}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--ink);outline-offset:0}
+  .name-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pick label{margin:0;cursor:pointer}
+  .pick input{position:absolute;opacity:0;pointer-events:none}
+  .pick span{display:block;text-align:center;padding:14px;border:2px solid var(--cream);font-stretch:125%;font-weight:800}
+  .pick input:checked + span{background:var(--cream);color:var(--red)}
+  .pick input:focus-visible + span{outline:3px solid var(--ink)}
+  .consent{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:13px;line-height:1.45;margin:0;cursor:pointer}
+  .consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink)}
+  .err{font-size:13px;margin-top:6px;display:none;color:#fff;background:var(--ink);padding:3px 8px;width:fit-content}
+  .field.bad input[type=text],.field.bad input[type=email]{border-color:var(--ink);outline:3px solid #f3c1c5}
+  .field.bad .err{display:block}
+  .btn{display:block;width:100%;margin-top:26px;font-family:inherit;text-transform:lowercase;cursor:pointer;background:var(--cream);color:var(--ink);border:0;padding:18px 20px;font-size:18px;font-stretch:125%;font-weight:800}
+  .btn:hover{background:#fff}
+  .done{display:none}
+  .done.on{display:block}
+  .done h3{font-stretch:125%;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1;margin:14px 0 16px}
+
+  footer{border-top:3px solid var(--ink);padding:28px 0 40px;font-size:14px;margin-top:120px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .wrap{padding:0 16px}
+    .signup{grid-template-columns:1fr;gap:40px}
+    .hero-pic .sq{display:none}
+    .perks{grid-template-columns:1fr}
+    .block{margin-top:80px}
+    .signup-box{padding:26px 20px}
+    .name-row{grid-template-columns:1fr}
+    .services div{grid-template-columns:44px 1fr;row-gap:2px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo wide" href="index.html">claudia zając</a>
+      <a class="back" href="index.html">← strona główna</a>
+    </div>
+    <div class="meta"><span class="num">(01)</span><span>lista oczekujących</span><span>2027</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1 class="wide">twój nowy styl,<br>ogarnięty razem.</h1>
+      <p class="lead">liczba miejsc każdego miesiąca na konsultacje jest ograniczona. w ten sposób zapewniam każdemu odpowiednią ilość uwagi do całkowitego zaopiekowania potrzeb. zapisz się na listę oczekujących, żeby jako jedna z pierwszych osób dowiedzieć się o wolnych terminach.</p>
+      <p class="promo"><span class="promo-big wide">-10%</span><span>na konsultację dla osób z listy oczekujących.</span></p>
+      <a class="jump" href="#zapis">zapisz się na listę</a>
+    </div>
+    <div class="hero-pic">
+      <img src="images/hero.jpg" alt="claudia zajac podczas sesji zdjęciowej">
+      <span class="sq"></span>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2 class="wide">dlaczego warto</h2><span class="num">(02)</span></div>
+    <div class="perks">
+      <div class="perk"><span class="num">(01)</span><h3>pierwszeństwo</h3><p>osoby z listy dostają informację o nowych terminach przed wszystkimi innymi.</p></div>
+      <div class="perk"><span class="num">(02)</span><h3>bez zobowiązań</h3><p>zapis na listę do niczego cię nie zobowiązuje. to ty decydujesz, czy i kiedy chcesz zarezerwować termin.</p></div>
+      <div class="perk"><span class="num">(03)</span><h3>zero spamu</h3><p>piszę tylko wtedy, gdy mam dla ciebie wolne terminy. z listy wypiszesz się jednym kliknięciem.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2 class="wide">co na ciebie czeka</h2><span class="num">(03)</span></div>
+    <div class="services">
+      <div><span class="num">01.</span><b class="first">konsultacja stylistyczna</b></div>
+      <div><span class="num">02.</span><b>przegląd szafy</b></div>
+      <div><span class="num">03.</span><b>zakupy stacjonarne i online</b></div>
+      <div><span class="num">04.</span><b>stylizowanie okazjonalne</b></div>
+      <div><span class="num">05.</span><b>gotowe zestawy</b></div>
+    </div>
+    <p class="small">każda współpraca zaczyna się od konsultacji. kolejne usługi odblokowują się po niej i nie wszystkie są obowiązkowe.</p>
+  </section>
+
+  <section class="block" id="zapis">
+    <div class="head"><h2 class="wide">zapisz się</h2><span class="num">(04)</span></div>
+    <div class="signup" style="margin-top:40px">
+      <div>
+        <p class="lead" style="margin-top:0">zostaw swoje imię, nazwisko i e-mail. gdy otworzę nowe terminy, dam ci znać jako jednej z pierwszych osób.</p>
+        <p class="lead">kraków · paryż · warszawa · online</p>
+        <p class="promo"><span class="promo-big wide">-10%</span><span>na konsultację dla osób z listy oczekujących.</span></p>
+      </div>
+
+      <div class="signup-box">
+        <form id="waitlist" novalidate>
+          <span class="num">(lista oczekujących)</span>
+          <div class="name-row">
+            <div class="field"><label for="w-name">imię <em>*</em></label><input type="text" id="w-name" name="name" autocomplete="given-name" required><div class="err">podaj swoje imię</div></div>
+            <div class="field"><label for="w-last">nazwisko <em>*</em></label><input type="text" id="w-last" name="lastname" autocomplete="family-name" required><div class="err">podaj swoje nazwisko</div></div>
+          </div>
+          <div class="field"><label for="w-mail">e-mail <em>*</em></label><input type="email" id="w-mail" name="email" autocomplete="email" required><div class="err">podaj poprawny adres e-mail</div></div>
+          <div class="field">
+            <label>stylizacja dla</label>
+            <div class="pick">
+              <label><input type="radio" name="for" value="kobieta" checked><span>kobieta</span></label>
+              <label><input type="radio" name="for" value="mężczyzna"><span>mężczyzna</span></label>
+            </div>
+          </div>
+          <div class="field"><label for="w-city">gdzie?</label>
+            <select id="w-city" name="city">
+              <option>kraków</option>
+              <option>warszawa</option>
+              <option>paryż</option>
+              <option>online</option>
+            </select></div>
+          <div class="field"><label for="w-msg">co chcesz zmienić w swoim stylu? (opcjonalnie)</label><textarea id="w-msg" name="message" rows="3"></textarea></div>
+          <div class="field"><label class="consent"><input type="checkbox" id="w-ok" required><span>zgadzam się na otrzymywanie od claudii zajac wiadomości e-mail o wolnych terminach i usługach personal stylist. zgodę mogę wycofać w każdej chwili. <em>*</em></span></label><div class="err">zaznacz zgodę, żebym mogła do ciebie napisać</div></div>
+          <button class="btn" type="submit">zapisz mnie na listę</button>
+        </form>
+        <div class="done" id="done">
+          <span class="num">(gotowe)</span>
+          <h3>dziękuję, jesteś na liście!</h3>
+          <p>napiszę do ciebie, gdy tylko otworzę nowe terminy. do zobaczenia!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="wide">claudia zajac</span>
+    <span>personal & fashion stylist · <a href="mailto:styling@claudiazajac.com" style="text-transform:none">styling@claudiazajac.com</a></span>
+    <span>2027</span>
+  </div>
+</footer>
+
+<script>
+  // wersja robocza: zapis nie jest jeszcze nigdzie wysyłany.
+  // po wyborze narzędzia do newslettera (np. mailerlite) podepnij tu jego formularz.
+  const f = document.getElementById('waitlist');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    f.querySelectorAll('.field').forEach(fl => {
+      const i = fl.querySelector('input[required]');
+      if (!i) return;
+      const bad = i.type === 'checkbox' ? !i.checked : (!i.value.trim() || !i.checkValidity());
+      fl.classList.toggle('bad', bad);
+      if (bad) ok = false;
+    });
+    if (!ok) { f.querySelector('.field.bad input').focus(); return; }
+    f.hidden = true;
+    document.getElementById('done').classList.add('on');
+  });
+</script>
+</body>
+</html>
