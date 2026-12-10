@@ -3,227 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>claudia zając · personal & fashion stylist</title>
+<title>lista oczekujących · claudia zajac · personal stylist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --cream:#fdf9f3;
-    --red:#860d16;
-    --red-dark:#6c0a11;
-    --ink:#191919;
-    --muted:#6b6560;
-    --line:#191919;
-    --soft:#f3ede4;
-  }
+  :root{--cream:#fdf9f3;--red:#860d16;--red-dark:#6c0a11;--ink:#191919;--muted:#6b6560;--soft:#f3ede4}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
-    background:var(--cream);color:var(--ink);
-    font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.55;
-    text-transform:lowercase;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{background:var(--cream);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.55;text-transform:lowercase;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
   .wide{font-stretch:125%;font-weight:800;letter-spacing:-.01em;line-height:.95}
   .num{font-style:italic;font-weight:400}
   .sq{display:inline-block;width:40px;height:40px;background:var(--ink)}
 
-  /* header */
   header{padding:28px 0 0}
   .top{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
   .logo{font-size:clamp(44px,8vw,104px);text-decoration:none}
-  nav{display:flex;gap:28px;flex-wrap:wrap}
-  nav a{text-decoration:none;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
-  nav a.on,nav a:hover{border-color:var(--ink)}
+  .back{font-size:15px;text-decoration:none;border-bottom:2px solid var(--ink);padding:6px 0}
   .meta{display:flex;justify-content:space-between;font-size:14px;margin-top:18px}
 
   /* hero */
-  .hero{margin-top:22px;background:var(--red);height:clamp(320px,46vw,520px);display:flex;align-items:center;justify-content:center;position:relative}
-  .photo{background:#d9d6d2;border:3px solid var(--ink);display:flex;align-items:flex-end;justify-content:flex-start;padding:12px;font-size:13px;color:#555;font-style:italic}
-  .hero .photo{width:clamp(220px,30vw,400px);height:86%;filter:grayscale(1)}
-  .hero-img{display:block;width:clamp(220px,30vw,400px);height:86%;object-fit:cover;object-position:center 30%;border:3px solid var(--ink);filter:grayscale(1);box-shadow:20px 20px 0 rgba(0,0,0,.12)}
-  .hero-sub{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:clamp(16px,2vw,24px)}
-  .side-sq{position:absolute;right:-32px;bottom:26px}
-  .split .side-hero{margin-top:0}
+  .hero{margin-top:56px}
+  h1{font-size:clamp(44px,7.4vw,100px)}
+  .lead{max-width:600px;font-size:19px;margin-top:28px}
+  .hero-pic{margin-top:56px;background:var(--red);height:clamp(320px,46vw,520px);display:flex;align-items:center;justify-content:center;position:relative}
+  .hero-pic img{display:block;width:clamp(220px,30vw,400px);height:86%;object-fit:cover;object-position:center 30%;border:3px solid var(--ink);filter:grayscale(1);box-shadow:20px 20px 0 rgba(0,0,0,.12)}
+  .hero-pic .sq{position:absolute;right:-32px;bottom:26px}
+  .promo{display:flex;align-items:center;gap:18px;margin-top:28px;border:3px solid var(--red);padding:14px 20px;max-width:600px;font-size:17px}
+  .promo-big{font-size:34px;color:var(--red)}
+  .jump{display:inline-block;margin-top:34px;padding:18px 30px;background:var(--ink);color:var(--cream);text-decoration:none;font-stretch:125%;font-weight:800;font-size:18px}
+  .jump:hover{background:#000}
 
-  /* sections */
-  section.page{display:none;padding:90px 0 120px}
-  section.page.on{display:block}
-  h2.big{font-size:clamp(48px,9vw,120px)}
-  h3.mid{font-size:clamp(28px,4vw,48px)}
-  .lead{max-width:640px;font-size:19px;margin-top:28px}
-  .row{display:grid;grid-template-columns:90px 1fr;gap:12px;margin-top:28px;max-width:720px}
+  /* sekcje */
+  .block{margin-top:120px}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+  h2{font-size:clamp(30px,4.4vw,54px)}
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  .perk{border:3px solid var(--ink);padding:26px}
+  .perk .num{font-size:15px}
+  .perk h3{font-stretch:125%;font-weight:800;font-size:21px;line-height:1.1;margin:10px 0}
+  .perk p{font-size:15px}
+  .services{margin-top:12px}
+  .services div{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid #d8d0c4;align-items:baseline}
+  .services b{font-stretch:125%;font-weight:800;font-size:19px}
+  .services .first{color:var(--red)}
+  .small{font-size:14px;color:var(--muted);margin-top:16px;font-style:italic}
 
-  /* gender switch */
-  .choose{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .choose button{
-    font-family:inherit;text-transform:lowercase;cursor:pointer;
-    background:transparent;border:3px solid var(--ink);color:var(--ink);
-    padding:44px 28px;text-align:left;font-size:clamp(30px,5vw,64px);
-    font-stretch:125%;font-weight:800;line-height:1;transition:background .2s,color .2s;
-    display:flex;justify-content:space-between;align-items:flex-end;gap:16px
-  }
-  .choose button small{font-size:15px;font-weight:400;font-stretch:100%;font-style:italic}
-  .choose button:hover{background:var(--soft)}
-  .choose button.on{background:var(--red);border-color:var(--red);color:var(--cream)}
-  .hint{margin-top:18px;font-size:15px;color:var(--muted);font-style:italic}
-
-  .gender-panel{display:none;margin-top:80px}
-  .gender-panel.on{display:block}
-
-  /* consultation */
-  .consult{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;border-top:3px solid var(--ink);padding-top:40px}
-  .tag{display:inline-block;background:var(--ink);color:var(--cream);font-size:13px;padding:4px 10px;margin-bottom:18px}
-  .consult p+p{margin-top:16px}
-  .consult h4{font-stretch:125%;font-weight:800;font-size:18px;margin:34px 0 10px}
-  .consult ul{list-style:none}
-  .consult li{padding:8px 0 8px 22px;border-bottom:1px solid #d8d0c4;position:relative}
-  .consult li:before{content:"";position:absolute;left:0;top:17px;width:8px;height:8px;background:var(--red)}
-  .buy{background:var(--red);color:var(--cream);padding:34px;position:sticky;top:24px}
-  .price{font-size:clamp(48px,6vw,72px);margin:8px 0 4px}
-  .buy .facts{font-size:15px;opacity:.9;margin-bottom:26px}
-  .btn{
-    display:block;width:100%;font-family:inherit;text-transform:lowercase;cursor:pointer;
-    background:var(--cream);color:var(--ink);border:0;padding:18px 20px;font-size:18px;
-    font-stretch:125%;font-weight:800;text-align:center;text-decoration:none
-  }
-  .btn:hover{background:#fff}
-  .btn.dark{background:var(--ink);color:var(--cream)}
-  .btn.dark:hover{background:#000}
-  .buy .note{font-size:14px;margin-top:16px;opacity:.85}
-
-  /* next steps tree */
-  .steps{margin-top:110px}
-  .steps-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-  .unlock{margin-top:26px;max-width:760px;border-left:6px solid var(--red);padding:6px 0 6px 20px;font-size:18px}
-  .tree{margin-top:56px;position:relative}
-  .node{border:3px solid var(--ink);background:var(--cream);padding:22px 22px 24px;position:relative}
-  .node .n{font-size:14px}
-  .node h5{font-stretch:125%;font-weight:800;font-size:22px;line-height:1.05;margin:8px 0 10px}
-  .node p{font-size:15px}
-  .node .range{margin-top:16px;font-stretch:125%;font-weight:800;font-size:19px}
-  .node .opt{position:absolute;top:-13px;right:14px;background:var(--cream);font-size:12px;font-style:italic;padding:0 8px}
-  .root{max-width:460px;margin:0 auto;background:var(--red);color:var(--cream);border-color:var(--red);text-align:center}
-  .root .opt{background:var(--ink);color:var(--cream);padding:2px 8px}
-  .club{max-width:460px;margin:0 auto;text-align:center;font-size:15px;padding:14px 18px;background:var(--soft);border:1px dashed var(--ink)}
-  .v{width:3px;height:44px;background:var(--ink);margin:0 auto}
-  .branches{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;padding-top:44px}
-  .branches:before{content:"";position:absolute;top:0;left:calc(100%/6);right:calc(100%/6);height:3px;background:var(--ink)}
-  .branches > div{position:relative}
-  .branches > div:before{content:"";position:absolute;top:-44px;left:50%;width:3px;height:44px;background:var(--ink);transform:translateX(-50%)}
-  .addon-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .addon-link{grid-column:1 / span 2;position:relative;height:56px}
-  .addon-link:before,.addon-link:after{content:"";position:absolute;top:0;height:28px;border-left:3px dashed var(--ink)}
-  .addon-link:before{left:calc(25% - 7px)}
-  .addon-link:after{left:calc(75% + 7px)}
-  .addon-link span{position:absolute;top:28px;left:calc(25% - 7px);right:calc(25% - 7px);border-top:3px dashed var(--ink)}
-  .addon-link i{position:absolute;top:28px;left:50%;height:28px;border-left:3px dashed var(--ink)}
-  .addon{grid-column:1 / span 2;max-width:520px;justify-self:center;width:100%;border-style:dashed}
-  .legend{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font-size:14px;color:var(--muted)}
-  .legend b{display:inline-block;width:26px;height:0;border-top:3px solid var(--ink);vertical-align:middle;margin-right:8px}
-  .legend b.d{border-top-style:dashed}
-
-  /* simple pages */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:48px;align-items:start}
-  .split .photo{aspect-ratio:4/5;width:100%;border-color:var(--ink)}
-  .redbox{background:var(--red);padding:28px}
-  .split .redbox{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
-  .split .redbox .photo{width:50%}
-  .list-num{margin-top:28px}
-  .list-num div{display:grid;grid-template-columns:70px 1fr;padding:14px 0;border-bottom:1px solid #d8d0c4}
-  .mail{display:inline-block;margin-top:36px;font-stretch:125%;font-weight:800;font-size:clamp(20px,3vw,34px);text-decoration:none;border-bottom:3px solid var(--red);padding-bottom:4px;text-transform:none}
-  .dark-band{background:var(--ink);color:var(--cream);padding:90px 0}
-  .content-page{min-height:50vh;display:flex;flex-direction:column;justify-content:center}
-
-  .range-big{font-size:clamp(28px,4vw,44px);margin-top:28px;color:var(--red)}
-
-  /* style guide */
-  .product{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;margin-top:56px;border-top:3px solid var(--ink);padding-top:40px;align-items:start}
-  .product-img{background:var(--red);padding:22px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
-  .product-img img{display:block;width:50%;border:3px solid var(--ink)}
-  .sg-desc{max-width:760px;margin-top:56px}
-  .sg-desc h3{font-size:clamp(26px,3.4vw,40px);line-height:1.05;margin-bottom:24px}
-  .sg-desc h4{font-size:22px;line-height:1.1;margin:44px 0 16px}
-  .sg-desc p{margin-top:12px}
-  .sg-desc ul{margin:8px 0 0 20px}
-  .sg-desc li{margin-top:10px}
-  .sg-pages{margin-top:32px;background:var(--red);padding:22px}
-  .sg-pages img{display:block;width:100%;border:3px solid var(--ink)}
-  .product-sub{font-style:italic;margin:10px 0 20px}
-  .product-info > p{margin-bottom:8px}
-  .product-buy{display:flex;align-items:center;gap:24px;margin-top:30px;flex-wrap:wrap}
-  .product-buy .price{margin:0}
-  .product-buy .btn{width:auto;padding:18px 34px}
-  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
-  .quotes blockquote{border:3px solid var(--ink);padding:26px}
-  .quotes cite{display:block;margin-top:14px;font-style:italic;font-size:14px}
-
-  /* główna */
-  #glowna{padding-top:22px}
-  .home-intro{margin-top:100px}
-  .home-block{margin-top:110px}
-  .offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:40px}
-  .offer .node{text-decoration:none;display:flex;flex-direction:column;transition:background .2s,color .2s}
-  .offer .node p{flex:1}
-  .offer .more{margin-top:18px;font-stretch:125%;font-weight:800;font-size:15px}
-  .offer .node:hover{background:var(--red);border-color:var(--red);color:var(--cream)}
-  .home-cta{margin-top:48px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;background:var(--red);color:var(--cream);padding:30px}
-  .home-cta p{flex:1;min-width:240px;font-size:19px}
-  .home-cta .btn{width:auto;padding:18px 30px}
-
-  /* kontakt */
-  .contact-form{border:3px solid var(--ink);padding:30px;background:var(--cream)}
-  select,textarea{width:100%;font:inherit;padding:13px 14px;border:2px solid var(--ink);background:#fff;border-radius:0;text-transform:none}
-  select{text-transform:lowercase}
-  textarea{resize:vertical}
-  select:focus,textarea:focus{outline:3px solid var(--red);outline-offset:0}
-  .field.bad textarea{border-color:var(--red)}
-  .contact-form .btn{margin-top:24px;background:var(--red);color:var(--cream)}
-  .contact-form .btn:hover{background:var(--red-dark)}
-  .sent{margin-top:14px;font-size:15px}
-
-  /* modal */
-  .modal{position:fixed;inset:0;background:rgba(25,25,25,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
-  .modal.on{display:flex}
-  .sheet{background:var(--cream);width:100%;max-width:480px;padding:34px;border:3px solid var(--ink);position:relative;max-height:94vh;overflow:auto}
-  .sheet h3{font-size:30px}
-  .sheet .sum{display:flex;justify-content:space-between;margin:14px 0 24px;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:15px}
-  .x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:28px;cursor:pointer;font-family:inherit}
-  label{display:block;font-size:14px;margin:14px 0 6px}
-  label em{color:var(--red);font-style:normal}
-  input{width:100%;font:inherit;padding:13px 14px;border:2px solid var(--ink);background:#fff;border-radius:0;text-transform:none}
-  input:focus{outline:3px solid var(--red);outline-offset:0}
-  .err{color:var(--red);font-size:13px;margin-top:6px;display:none}
-  .field.bad input{border-color:var(--red)}
+  /* zapis */
+  .signup{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .signup-box{background:var(--red);color:var(--cream);padding:40px}
+  .signup-box .num{font-size:15px}
+  .field{margin-top:18px}
+  label{display:block;font-size:14px;margin-bottom:6px}
+  label em{color:#f3c1c5;font-style:normal}
+  input[type=text],input[type=email],select,textarea{width:100%;font:inherit;padding:13px 14px;border:2px solid var(--ink);background:#fff;border-radius:0;color:var(--ink);text-transform:none}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--ink);outline-offset:0}
+  .name-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pick label{margin:0;cursor:pointer}
+  .pick input{position:absolute;opacity:0;pointer-events:none}
+  .pick span{display:block;text-align:center;padding:14px;border:2px solid var(--cream);font-stretch:125%;font-weight:800}
+  .pick input:checked + span{background:var(--cream);color:var(--red)}
+  .pick input:focus-visible + span{outline:3px solid var(--ink)}
+  .consent{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:13px;line-height:1.45;margin:0;cursor:pointer}
+  .consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink)}
+  .err{font-size:13px;margin-top:6px;display:none;color:#fff;background:var(--ink);padding:3px 8px;width:fit-content}
+  .field.bad input[type=text],.field.bad input[type=email]{border-color:var(--ink);outline:3px solid #f3c1c5}
   .field.bad .err{display:block}
-  .sheet .btn{margin-top:24px}
-  .done{display:none;text-align:left}
+  .btn{display:block;width:100%;margin-top:26px;font-family:inherit;text-transform:lowercase;cursor:pointer;background:var(--cream);color:var(--ink);border:0;padding:18px 20px;font-size:18px;font-stretch:125%;font-weight:800}
+  .btn:hover{background:#fff}
+  .done{display:none}
   .done.on{display:block}
+  .done h3{font-stretch:125%;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1;margin:14px 0 16px}
+  .done .btn{text-align:center;text-decoration:none}
+  .done .addr{text-transform:none;color:var(--cream);font-weight:800}
+  .done .alt{font-size:14px;margin-top:26px;border-top:2px solid var(--cream);padding-top:18px}
+  .done textarea{margin-top:10px;font-size:14px;resize:vertical}
+  .btn-line{display:inline-block;margin-top:10px;font-family:inherit;text-transform:lowercase;cursor:pointer;background:transparent;color:var(--cream);border:2px solid var(--cream);padding:8px 14px;font-size:14px;font-weight:800}
+  .btn-line:hover{background:var(--cream);color:var(--red)}
 
-  footer{border-top:3px solid var(--ink);padding:28px 0 40px;font-size:14px}
+  footer{border-top:3px solid var(--ink);padding:28px 0 40px;font-size:14px;margin-top:120px}
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
   @media (max-width:900px){
     .wrap{padding:0 16px}
-    .consult,.split{grid-template-columns:1fr;gap:36px}
-    .buy{position:static}
-    .branches,.addon-wrap{grid-template-columns:1fr;gap:20px;padding-top:0}
-    .branches:before,.branches > div:before{display:none}
-    .branches > div:not(:first-child):after{content:none}
-    .addon-link{display:none}
-    .addon{grid-column:auto;max-width:none;margin-top:20px}
-    .side-sq{display:none}
-    .offer{grid-template-columns:1fr}
-    .product,.quotes{grid-template-columns:1fr;gap:28px}
-    .home-intro,.home-block{margin-top:64px}
-      .contact-form{padding:20px}
-    nav{gap:16px}
-    .choose{grid-template-columns:1fr;gap:14px}
-    .choose button{padding:30px 22px}
-    .row{grid-template-columns:56px 1fr}
+    .signup{grid-template-columns:1fr;gap:40px}
+    .hero-pic .sq{display:none}
+    .perks{grid-template-columns:1fr}
+    .block{margin-top:80px}
+    .signup-box{padding:26px 20px}
+    .name-row{grid-template-columns:1fr}
+    .services div{grid-template-columns:44px 1fr;row-gap:2px}
   }
 </style>
 </head>
@@ -232,529 +104,155 @@
 <header>
   <div class="wrap">
     <div class="top">
-      <a class="logo wide" href="#glowna">claudia zając</a>
-      <nav>
-        <a href="#glowna" data-p="glowna">główna</a>
-        <a href="#personal" data-p="personal">personal</a>
-        <a href="#style-guide" data-p="style-guide">style guide</a>
-        <a href="#celebrity" data-p="celebrity">celebrity</a>
-        <a href="#photoshoots" data-p="photoshoots">photoshoots</a>
-        <a href="#content" data-p="content">content</a>
-        <a href="#kontakt" data-p="kontakt">kontakt</a>
-      </nav>
+      <span class="logo wide">claudia zając</span>
     </div>
+    <div class="meta"><span class="num">(01)</span><span>lista oczekujących</span><span>2027</span></div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- ============ główna ============ -->
-  <section class="page" id="glowna">
-    <div class="hero">
-      <img class="hero-img" src="images/hero.jpg" alt="claudia zając podczas sesji zdjęciowej">
-      <span class="sq side-sq"></span>
+  <section class="hero">
+    <div>
+      <h1 class="wide">twój nowy styl,<br>ogarnięty razem.</h1>
+      <p class="lead">liczba miejsc każdego miesiąca na konsultacje jest ograniczona. w ten sposób zapewniam każdemu odpowiednią ilość uwagi do całkowitego zaopiekowania potrzeb. zapisz się na listę oczekujących, żeby jako jedna z pierwszych osób dowiedzieć się o wolnych terminach.</p>
+      <p class="promo"><span class="promo-big wide">-10%</span><span>na konsultację dla osób z listy oczekujących.</span></p>
+      <a class="jump" href="#zapis">zapisz się na listę</a>
     </div>
-    <div class="hero-sub"><span>personal & fashion stylist</span><span class="num">kraków · paryż · warszawa</span></div>
+    <div class="hero-pic">
+      <img src="images/hero.jpg" alt="claudia zajac podczas sesji zdjęciowej">
+      <span class="sq"></span>
+    </div>
+  </section>
 
-    <div class="split home-intro">
+  <section class="block">
+    <div class="head"><h2 class="wide">dlaczego warto</h2><span class="num">(02)</span></div>
+    <div class="perks">
+      <div class="perk"><span class="num">(01)</span><h3>pierwszeństwo</h3><p>osoby z listy dostają informację o nowych terminach przed wszystkimi innymi.</p></div>
+      <div class="perk"><span class="num">(02)</span><h3>bez zobowiązań</h3><p>zapis na listę do niczego cię nie zobowiązuje. to ty decydujesz, czy i kiedy chcesz zarezerwować termin.</p></div>
+      <div class="perk"><span class="num">(03)</span><h3>zero spamu</h3><p>piszę tylko wtedy, gdy mam dla ciebie wolne terminy. z listy wypiszesz się jednym kliknięciem.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2 class="wide">co na ciebie czeka</h2><span class="num">(03)</span></div>
+    <div class="services">
+      <div><span class="num">01.</span><b class="first">konsultacja stylistyczna</b></div>
+      <div><span class="num">02.</span><b>przegląd szafy</b></div>
+      <div><span class="num">03.</span><b>zakupy stacjonarne i online</b></div>
+      <div><span class="num">04.</span><b>stylizowanie okazjonalne</b></div>
+      <div><span class="num">05.</span><b>gotowe zestawy</b></div>
+    </div>
+    <p class="small">każda współpraca zaczyna się od konsultacji. kolejne usługi odblokowują się po niej i nie wszystkie są obowiązkowe.</p>
+  </section>
+
+  <section class="block" id="zapis">
+    <div class="head"><h2 class="wide">zapisz się</h2><span class="num">(04)</span></div>
+    <div class="signup" style="margin-top:40px">
       <div>
-        <div class="meta"><span class="num">(01)</span><span>kim jestem</span></div>
-        <h2 class="big wide" style="margin-top:24px">cześć,<br>jestem<br>claudia</h2>
+        <p class="lead" style="margin-top:0">zostaw swoje imię, nazwisko i e-mail. gdy otworzę nowe terminy, dam ci znać jako jednej z pierwszych osób.</p>
+        <p class="lead">kraków · paryż · warszawa · online</p>
+        <p class="promo"><span class="promo-big wide">-10%</span><span>na konsultację dla osób z listy oczekujących.</span></p>
       </div>
-      <div>
-        <p class="lead" style="margin-top:0">od 7 lat mieszkam pomiędzy polską a paryżem, a od 2021 roku tworzę w sieci kontent modowy. mój styl i gust modowy ukształtowały całe lata śledzenia pokazów największych domów mody, czytania książek modowych, analizowania kolekcji nowych i starych ulubionych marek modowych i czerpania inspiracji z paryskich ulic. ale dobry gust to nie wszystko, dlatego cały 2026 rok spędziłam, czerpiąc wiedzę stylistyczną w inner academy i pod okiem mojej mentorki z kilkunastoletnim doświadczeniem w personal stylingu – ewy nierzwickiej.</p>
-        <p class="lead">mój styl jest czymś, z czego jestem niesamowicie dumna. pracowałam na niego latami metodą prób i błędów. ale oprócz mody mam jeszcze jedną zajawkę – pomaganie ludziom. moim celem i marzeniem jest pomóc ci zrozumieć siebie, swoją drogę i wypracować swój własny styl. twój styl nie ma być kopią mojego, nie ma też być wyimaginowaną, totalnie odklejoną wizją stylu, który zupełnie w twoim życiu się nie sprawdzi.</p>
-        <p class="lead">ubrania są przedłużeniem osobowości. sposobem na wyrażanie siebie. czymś, co potrafi albo dodać ci odwagi i pewności siebie, albo ją zakopać pod ziemię. to medium używane do komunikacji z innymi ludźmi. a ja wiem, jak je wykorzystać na twoją korzyść.</p>
-      </div>
-    </div>
 
-    <div class="home-block">
-      <div class="steps-head">
-        <h3 class="mid wide">co oferuję</h3>
-        <span class="num">(02)</span>
-      </div>
-      <div class="offer">
-        <a href="#personal" class="node">
-          <span class="n num">(a)</span>
-          <h5>personal</h5>
-          <p>stylizacja dla kobiet i mężczyzn: konsultacja, przegląd szafy, zakupy stacjonarne i online, stylizacje na okazje i gotowe zestawy.</p>
-          <span class="more">zobacz →</span>
-        </a>
-        <a href="#style-guide" class="node">
-          <span class="n num">(b)</span>
-          <h5>style guide</h5>
-          <p>przewodnik po stylu w pdf z gotowymi stylizacjami i linkami do zakupów. teraz: effortless style guide dla mężczyzn.</p>
-          <span class="more">zobacz →</span>
-        </a>
-        <a href="#celebrity" class="node">
-          <span class="n num">(c)</span>
-          <h5>celebrity</h5>
-          <p>stylizacja osób publicznych, influencerów i ludzi mediów na eventy, wywiady, premiery czy brand tripy.</p>
-          <span class="more">zobacz →</span>
-        </a>
-        <a href="#photoshoots" class="node">
-          <span class="n num">(d)</span>
-          <h5>photoshoots</h5>
-          <p>stylizacja sesji zdjęciowych: edytoriale, kampanie, lookbooki i sesje wizerunkowe, od moodboardu po pracę na planie.</p>
-          <span class="more">zobacz →</span>
-        </a>
-        <a href="#content" class="node">
-          <span class="n num">(e)</span>
-          <h5>content</h5>
-          <p>współprace z markami i tworzenie kontentu w social mediach dla marek fashion, beauty & lifestyle.</p>
-          <span class="more">zobacz →</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="home-block">
-      <div class="steps-head">
-        <h3 class="mid wide">dla kogo</h3>
-        <span class="num">(03)</span>
-      </div>
-      <div class="list-num" style="max-width:820px">
-        <div><span class="num">(01)</span><span>dla kobiet i mężczyzn w momencie zmiany: nowa praca, awans, własna firma, macierzyństwo, nowy rozdział</span></div>
-        <div><span class="num">(02)</span><span>dla tych, którzy mają pełną szafę, a i tak nie mają co na siebie włożyć</span></div>
-        <div><span class="num">(03)</span><span>dla osób, które chcą odzyskać pewność siebie i znowu poczuć się sobą we własnych ubraniach</span></div>
-        <div><span class="num">(04)</span><span>dla osób publicznych, influencerów i ludzi mediów, którzy potrzebują wizerunku na konkretne wydarzenie</span></div>
-        <div><span class="num">(05)</span><span>dla marek, fotografów i zespołów, które szukają stylistki na sesję lub kampanię</span></div>
-      </div>
-      <div class="home-cta">
-        <p>nie wiesz, od czego zacząć? każda współpraca personalna zaczyna się od konsultacji.</p>
-        <a class="btn dark" href="#personal">zacznij od konsultacji</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ personal ============ -->
-  <section class="page" id="personal">
-    <div class="meta"><span class="num">(02)</span><span>personal</span><span>2027</span></div>
-    <h2 class="big wide" style="margin-top:30px">personal<br>styling</h2>
-    <p class="lead">styl, który pasuje do tego, kim jesteś i kim chcesz być.</p>
-
-    <div class="choose" role="tablist">
-      <button type="button" data-g="k" role="tab">kobieta <small>(01)</small></button>
-      <button type="button" data-g="m" role="tab">mężczyzna <small>(02)</small></button>
-    </div>
-    <p class="hint" id="hint">wybierz, który styl jest ci bliższy.</p>
-
-    <!-- kobieta -->
-    <div class="gender-panel" id="g-k">
-      <div class="consult">
-        <div>
-          <span class="tag">bestseller · zacznij tutaj</span>
-          <h3 class="mid wide">konsultacja<br>stylistyczna</h3>
-          <div style="margin-top:28px">
-            <p>półtoragodzinna konsultacja na google meet to pierwszy krok naszej współpracy. zanim cokolwiek ci zaproponuję, chcę cię poznać: jakie role łączysz na co dzień, co się teraz w twoim życiu zmienia i jak chcesz się w tym wszystkim czuć. może wracasz do pracy po urlopie macierzyńskim, wchodzisz w nową rolę zawodową, zaczynasz coś swojego albo po prostu czujesz, że to, co masz w szafie, przestało do ciebie pasować.</p>
-            <p>nie zaczynam od zakupów, bo nowe ubrania rzadko pomagają, dopóki nie wiemy, czego naprawdę potrzebujesz. najpierw rozmawiamy, a potem razem wyznaczamy twoją drogę: czasem wystarczy ta jedna rozmowa, czasem zaczynamy od przeglądu szafy, a czasem od przemyślanych zakupów.</p>
-            <p>po konsultacji znamy się już, więc na każdą kolejną usługę umawiasz się ze mną bezpośrednio, bez następnej konsultacji. wybierz termin i zaczynamy.</p>
+      <div class="signup-box">
+        <form id="waitlist" novalidate>
+          <span class="num">(lista oczekujących)</span>
+          <div class="name-row">
+            <div class="field"><label for="w-name">imię <em>*</em></label><input type="text" id="w-name" name="name" autocomplete="given-name" required><div class="err">podaj swoje imię</div></div>
+            <div class="field"><label for="w-last">nazwisko <em>*</em></label><input type="text" id="w-last" name="lastname" autocomplete="family-name" required><div class="err">podaj swoje nazwisko</div></div>
           </div>
-          <h4>co zyskujesz</h4>
-          <ul>
-            <li>jasność, gdzie jesteś stylowo i dokąd zmierzasz</li>
-            <li>wizerunek, który wspiera cię w tym, co dzieje się teraz w twoim życiu</li>
-            <li>porady dopasowane do twojej sylwetki, ról i stylu</li>
-            <li>spersonalizowany style guide z analizą twojej sytuacji</li>
-            <li>indywidualny plan działania</li>
-            <li>bezpośrednią rezerwację kolejnych usług, bez dodatkowej konsultacji</li>
-            <li>10% zniżki na pierwszy przegląd szafy lub pierwsze zakupy</li>
-          </ul>
-          <h4>dla osób, które chcą</h4>
-          <ul>
-            <li>zacząć pracę ze stylistką, ale nie wiedzą, od czego zacząć</li>
-            <li>odnaleźć się w nowej roli: macierzyństwo, awans, własna firma, nowy rozdział</li>
-            <li>poczuć się znowu sobą we własnych ubraniach</li>
-            <li>odnaleźć swój styl i świadomie budować wizerunek</li>
-            <li>przejrzeć swoją szafę</li>
-            <li>dobrze czuć się w zmieniającej się sylwetce</li>
-          </ul>
-        </div>
-        <aside>
-          <div class="buy">
-            <span class="num">(01) konsultacja · kobieta</span>
-            <div class="price wide">699 zł</div>
-            <div class="facts">1,5 h · spotkanie online · personalizowany style guide po spotkaniu</div>
-            <button class="btn" type="button" data-buy="konsultacja stylistyczna · kobieta">kup konsultację</button>
-            <p class="note">wybierz termin, który ci pasuje. konsultacja do niczego cię nie zobowiązuje – to po prostu nasz wspólny start i pierwszy krok, od którego zaczynamy każdą kolejną usługę.</p>
+          <div class="field"><label for="w-mail">e-mail <em>*</em></label><input type="email" id="w-mail" name="email" autocomplete="email" required><div class="err">podaj poprawny adres e-mail</div></div>
+          <div class="field">
+            <label>stylizacja dla</label>
+            <div class="pick">
+              <label><input type="radio" name="for" value="kobieta" checked><span>kobieta</span></label>
+              <label><input type="radio" name="for" value="mężczyzna"><span>mężczyzna</span></label>
+            </div>
           </div>
-        </aside>
-      </div>
-    </div>
-
-    <!-- mężczyzna -->
-    <div class="gender-panel" id="g-m">
-      <div class="consult">
-        <div>
-          <span class="tag">bestseller · zacznij tutaj</span>
-          <h3 class="mid wide">konsultacja<br>stylistyczna</h3>
-          <div style="margin-top:28px">
-            <p>półtorej godziny na google meet, po których wiesz, co robić ze swoim wizerunkiem. zanim zaproponuję ci zakupy czy przegląd szafy, chcę zrozumieć, w jakich rolach życiowych funkcjonujesz i czy jesteś w procesie zmiany.</p>
-            <p>rozmawiamy konkretnie, bez modowego żargonu i bez namawiania na trendy. sprawdzamy, co w twojej szafie działa, czego brakuje i jak z tego, co już masz, ułożyć gotowe zestawy: do pracy, na spotkania, na weekend i na ważniejsze wyjścia.</p>
-            <p>po konsultacji znamy się już, więc na każdą kolejną usługę umawiasz się ze mną bezpośrednio, bez następnej konsultacji. o kolejnym kroku decydujemy razem. wybierz termin i zaczynamy.</p>
+          <div class="field"><label for="w-city">gdzie?</label>
+            <select id="w-city" name="city">
+              <option>kraków</option>
+              <option>warszawa</option>
+              <option>paryż</option>
+              <option>online</option>
+            </select></div>
+          <div class="field"><label for="w-msg">co chcesz zmienić w swoim stylu? (opcjonalnie)</label><textarea id="w-msg" name="message" rows="3"></textarea></div>
+          <div class="field"><label class="consent"><input type="checkbox" id="w-ok" required><span>zgadzam się na otrzymywanie od claudii zajac wiadomości e-mail o wolnych terminach i usługach personal stylist. zgodę mogę wycofać w każdej chwili. <em>*</em></span></label><div class="err">zaznacz zgodę, żebym mogła do ciebie napisać</div></div>
+          <button class="btn" type="submit">zapisz mnie na listę</button>
+        </form>
+        <div class="done" id="done" tabindex="-1">
+          <span class="num">(jeszcze jeden krok)</span>
+          <h3>wyślij maila, żeby zapisać się na listę</h3>
+          <p>twoje zgłoszenie <strong>nie zostało jeszcze wysłane</strong>. otworzyłam dla ciebie gotową wiadomość do <span class="addr">styling@claudiazajac.com</span>. wystarczy kliknąć „wyślij” w swojej poczcie. dopiero wtedy trafisz na listę.</p>
+          <a class="btn" id="mail-link" href="mailto:styling@claudiazajac.com">otwórz gotowego maila</a>
+          <div class="alt">
+            <p style="margin:0">nie otworzyła się poczta? skopiuj treść poniżej i wyślij ją na <span class="addr">styling@claudiazajac.com</span> z tematem „lista oczekujących”.</p>
+            <textarea id="mail-text" rows="6" readonly aria-label="treść wiadomości do skopiowania"></textarea>
+            <button class="btn-line" type="button" id="copy">skopiuj treść</button>
           </div>
-          <h4>co zyskujesz</h4>
-          <ul>
-            <li>jasność, co ci pasuje i dlaczego</li>
-            <li>pomysły na gotowe zestawy: do pracy, na spotkania, na weekend i na wyjścia</li>
-            <li>porady dopasowane do twojej sylwetki, pracy i stylu życia</li>
-            <li>spersonalizowany style guide z prostymi zasadami na każde zakupy</li>
-            <li>indywidualny plan działania</li>
-            <li>bezpośrednią rezerwację kolejnych usług, bez dodatkowej konsultacji</li>
-            <li>10% zniżki na pierwszy przegląd szafy lub pierwsze zakupy</li>
-          </ul>
-          <h4>dla osób, które chcą</h4>
-          <ul>
-            <li>ubierać się lepiej, ale nie wiedzą, od czego zacząć</li>
-            <li>dopasować wizerunek do nowej roli: awans, własna firma, wystąpienia</li>
-            <li>mieć sprawdzone zestawy i nie myśleć rano, co założyć</li>
-            <li>kupować mniej, ale trafniej</li>
-            <li>czuć się pewnie w tym, w czym chodzą</li>
-            <li>dobrze wyglądać w nowej sylwetce</li>
-          </ul>
-        </div>
-        <aside>
-          <div class="buy">
-            <span class="num">(01) konsultacja · mężczyzna</span>
-            <div class="price wide">699 zł</div>
-            <div class="facts">1,5 h · spotkanie online · personalizowany style guide po spotkaniu</div>
-            <button class="btn" type="button" data-buy="konsultacja stylistyczna · mężczyzna">kup konsultację</button>
-            <p class="note">wybierz termin, który ci pasuje. konsultacja do niczego cię nie zobowiązuje – to po prostu nasz wspólny start i pierwszy krok, od którego zaczynamy każdą kolejną usługę.</p>
-          </div>
-        </aside>
-      </div>
-    </div>
-
-    <!-- kolejne kroki (shared, shown after choice) -->
-    <div class="steps" id="steps" hidden>
-      <div class="steps-head">
-        <h3 class="mid wide">kolejne kroki</h3>
-        <span class="num">(02)</span>
-      </div>
-      <p class="unlock">kolejne usługi zostaną dla ciebie odblokowane po konsultacji. najpierw musimy się poznać: twoją historię, styl i to, czego naprawdę potrzebujesz. to jedyny sposób, żeby nasza praca była naprawdę personalna. <strong>nie wszystkie kroki są obowiązkowe</strong>: po konsultacji razem wybieramy tylko te, które mają sens właśnie dla ciebie.</p>
-
-      <div class="tree">
-        <div class="node root">
-          <span class="opt">obowiązkowa</span>
-          <span class="n num">krok 1</span>
-          <h5>konsultacja stylistyczna</h5>
-          <p>1,5 h · 699 zł · style guide i indywidualny plan działania</p>
-        </div>
-        <div class="v"></div>
-        <div class="club">po konsultacji dostajesz style guide i indywidualny plan kolejnych kroków. znamy się już, więc każdą kolejną usługę rezerwujesz bezpośrednio · 10% zniżki na pierwszy przegląd szafy lub pierwsze zakupy</div>
-        <div class="v"></div>
-
-        <div class="branches">
-          <div class="node">
-            <span class="opt">opcjonalnie</span>
-            <span class="n num">(a)</span>
-            <h5>przegląd szafy<br>online & stacjonarnie</h5>
-            <p>przeglądamy twoją szafę na google meet albo u ciebie w domu. decydujemy, co idzie z tobą dalej, co sprzedać, a co oddać, i kończymy z listą braków. trzy warianty: mini, maxi i total, zależnie od wielkości szafy.</p>
-            <div class="range">999–2999 zł</div>
-          </div>
-          <div class="node">
-            <span class="opt">opcjonalnie</span>
-            <span class="n num">(b)</span>
-            <h5>zakupy<br>online & stacjonarnie</h5>
-            <p>przemyślane zakupy z listą braków: linki do zakupu wybrane dla ciebie online albo 4–5 godzin zakupów razem w warszawie, krakowie lub paryżu, z trasą przygotowaną wcześniej.</p>
-            <div class="range">699–2999 zł</div>
-          </div>
-          <div class="node">
-            <span class="opt">opcjonalnie</span>
-            <span class="n num">(c)</span>
-            <h5>stylizowanie<br>okazjonalne</h5>
-            <p>stylizacja na ważne wydarzenie albo kilka okazji: wesele, galę, wystąpienie, wyjazd służbowy. po ankiecie i krótkiej rozmowie dostajesz propozycje kompletnych zestawów z linkami.</p>
-            <div class="range">od 999 zł</div>
-          </div>
-        </div>
-
-        <div class="addon-wrap">
-          <div class="addon-link"><span></span><i></i></div>
-          <div class="node addon">
-            <span class="opt">dodatek</span>
-            <span class="n num">(d)</span>
-            <h5>zestawy</h5>
-            <p>po przeglądzie szafy albo zakupach robisz zdjęcia swoich ubrań, a ja układam z nich gotowe zestawy. każdego ranka wiesz, co założyć, bez stania przed szafą. pakiet 10–20 albo 25–40 zestawów.</p>
-            <div class="range">499–799 zł</div>
-          </div>
-        </div>
-
-        <div class="legend">
-          <span><b></b>kolejny krok</span>
-          <span><b class="d"></b>dodatek do przeglądu szafy lub zakupów</span>
-          <span>koszty dodatkowe (dojazd, krawcowa, zakup ubrań) zawsze osobno</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ celebrity ============ -->
-  <section class="page" id="celebrity">
-    <div class="meta"><span class="num">(04)</span><span>celebrity</span><span>2027</span></div>
-    <div class="split">
-      <div>
-        <h2 class="big wide">celebrity<br>styling</h2>
-        <p class="lead">stylizuję osoby publiczne, influencerów i ludzi mediów. tworzę wizerunek, który jest odważny, charakterystyczny i spójny z tym, kim jesteś, zarówno przed kamerą, jak i w życiu prywatnym.</p>
-        <div class="list-num">
-          <div><span class="num">(01)</span><span>eventy, gale i czerwone dywany</span></div>
-          <div><span class="num">(02)</span><span>wywiady, programy tv i nagrania na youtube</span></div>
-          <div><span class="num">(03)</span><span>premiery filmowe, teatralne i muzyczne</span></div>
-          <div><span class="num">(04)</span><span>wyjazdy z markami i brand tripy</span></div>
-          <div><span class="num">(05)</span><span>koncerty, trasy i stała współpraca</span></div>
-        </div>
-        <p class="lead">zajmuję się wszystkim: od koncepcji, przez kompletowanie, wypożyczenia i kupowanie ubrań, po przymiarki i obecność na miejscu. każdy projekt wyceniam indywidualnie. napisz do mnie, podaj datę, okazję i opisz, czego potrzebujesz i jaki jest motyw przewodni.</p>
-        <a class="mail" href="mailto:styling@claudiazajac.com">styling@claudiazajac.com</a>
-      </div>
-      <div class="hero side-hero"><img class="hero-img" src="images/hero.jpg" alt="claudia zając podczas pracy"><span class="sq side-sq"></span></div>
-    </div>
-  </section>
-
-  <!-- ============ photoshoots ============ -->
-  <section class="page" id="photoshoots">
-    <div class="meta"><span class="num">(05)</span><span>photoshoots</span><span>2027</span></div>
-    <div class="split">
-      <div class="hero side-hero"><img class="hero-img" src="images/hero.jpg" alt="claudia zając na sesji zdjęciowej"><span class="sq side-sq"></span></div>
-      <div>
-        <h2 class="big wide">photo<br>shoots</h2>
-        <p class="lead">stylizuję sesje zdjęciowe: edytoriale, kampanie marek, lookbooki, okładki, sesje wizerunkowe i personalne.</p>
-        <div class="list-num">
-          <div><span class="num">(01)</span><span>zaczynam od moodboardu i rozmowy o koncepcji, marce i bohaterze sesji</span></div>
-          <div><span class="num">(02)</span><span>kompletuję ubrania i dodatki: wypożyczenia od marek, vintage, zakupy</span></div>
-          <div><span class="num">(03)</span><span>przygotowuję przymiarki, żeby na planie nic nie zaskoczyło</span></div>
-          <div><span class="num">(04)</span><span>jestem na planie przez cały dzień: poprawki, detale, zmiany looków</span></div>
-          <div><span class="num">(05)</span><span>po sesji zajmuję się zwrotami i rozliczeniem wypożyczeń</span></div>
-        </div>
-        <p class="lead">mój styl to kombinacja effortless, rock & edgy. jeśli chcesz osiągnąć podobny efekt, prześlij brief i szczegóły projektu, a przygotuję wycenę.</p>
-        <a class="mail" href="mailto:styling@claudiazajac.com">styling@claudiazajac.com</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ style guide ============ -->
-  <section class="page" id="style-guide">
-    <div class="meta"><span class="num">(03)</span><span>style guide</span><span>2027</span></div>
-    <h2 class="big wide" style="margin-top:30px">style<br>guide</h2>
-    <p class="lead">przewodnik po stylu w pdf: konkretne zasady, gotowe stylizacje i sprawdzone linki do zakupów. dla tych, którzy chcą zacząć ubierać się lepiej samodzielnie, w swoim tempie.</p>
-
-    <div class="product">
-      <div class="product-img"><img src="images/style-guide-men.jpg" alt="okładka effortless style guide mężczyzna jesień/zima 2026/2027"></div>
-      <div class="product-info">
-        <span class="tag">bestseller · pdf</span>
-        <h3 class="mid wide">effortless style guide</h3>
-        <p class="product-sub">przewodnik po męskim stylu · jesień/zima 2026/2027</p>
-        <div class="product-buy">
-          <div class="price wide">249 zł</div>
-          <a class="btn dark" href="https://www.naffy.io/fashion-styling-claudia-zajac/effortless-style-guide-przewodnik-po-stylu-mezczyzna-jesien-2026" target="_blank" rel="noopener">kup przewodnik</a>
-        </div>
-        <p class="hint">ponad 100 stron w pdf, dostępne od razu po zakupie. płatność przez naffy: blik, karta, apple pay lub raty.</p>
-      </div>
-    </div>
-
-    <div class="sg-desc">
-      <h3 class="mid wide">nie pozwól, żeby twój wizerunek zatrzymał się w miejscu, podczas gdy ty idziesz do przodu.</h3>
-      <p>zanim zdążysz się odezwać, ludzie już wyrabiają sobie pierwsze wrażenie. twój wygląd jest częścią tego komunikatu - czy tego chcesz, czy nie.</p>
-      <p>problem w tym, że możesz mieć świetne kompetencje, doświadczenie i ambicje, a jednocześnie nieświadomie prezentować się w sposób, który nie oddaje tego, kim jesteś i co masz do zaoferowania.</p>
-      <p>i nie, nie chodzi o drogie ubrania, garnitury szyte na miarę ani ślepe podążanie za trendami. chodzi o kilka prostych decyzji, które mogą diametralnie zmienić sposób, w jaki prezentujesz się światu.</p>
-
-      <h4 class="wide">wyobraź sobie, że...</h4>
-      <ul>
-        <li>wchodzisz na spotkanie biznesowe i twój wygląd od początku buduje profesjonalny wizerunek. nie musisz niczego udowadniać ubraniem, ono po prostu komplementuje twoją wiedzę i doświadczenie.</li>
-        <li>poznajesz nowych ludzi i prezentujesz się tak, jak chcesz być postrzegany: jako pewny siebie, zadbany i świadomy swojej wartości facet.</li>
-        <li>idziesz na randkę i nie zastanawiasz się, czy twój outfit jest odpowiedni. wyglądasz dobrze, czujesz się swobodnie i możesz skupić się na drugiej osobie.</li>
-        <li>dostajesz awans, zmieniasz pracę albo wchodzisz w nowe środowisko i twój styl nadąża za zmianą twojej pozycji.</li>
-        <li>patrzysz w lustro i widzisz faceta, którego wizerunek odpowiada temu, kim jesteś i dokąd zmierzasz.</li>
-      </ul>
-      <p>ubrania nie zastąpią kompetencji, charakteru ani osobowości. ale mogą sprawić, że inni szybciej dostrzegą to, co masz do zaoferowania.</p>
-
-      <h4 class="wide">wszystko, czego potrzebujesz, żeby zacząć ubierać się lepiej.</h4>
-      <p>w środku znajdziesz:</p>
-      <p><b>01/ konkretne, dobrze opisane porady jak wybierać i stylizować (łączyć, nosić) ubrania</b></p>
-      <p>dowiesz się, jakie ubrania wybierać, żeby, na przykład, poszerzyć ramiona.</p>
-      <p>jak sterować proporcjami, żeby wydłużyć nogi i wyglądać na wyższego.</p>
-      <p>jak zmierzyć swoje wymiary i dobrać odpowiedni rozmiar jeansów czy garnituru.</p>
-      <p>jak łączyć kolory i komponować ubrania, żeby mnie gryzły w oczy, a tworzyły spójną całość.</p>
-      <p>jak z codziennych, zwyczajnych ubrań stworzysz elegancki look nie rezygnując z wygody.</p>
-      <p><b>02/ 20 gotowych stylizacji</b></p>
-      <p>dostaniesz gotowe przepisy na łatwe do przygotowania stylizacje na wszelakie okazje. tak, żebyś w każdej sytuacji miał pod ręką ściągę co z czym połączyć. każde ze zdjęciem poglądowym i krótkim opisem dlaczego takie połączenie działa i co i w jaki sposób możesz modyfikować.</p>
-      <p><b>03/ garderobę kapsułową i konkretne propozycje zakupowe</b></p>
-      <p>linki do ponad 130 rzeczy: ubrań, butów i dodatków. potrzebujesz nowego płaszcza na zimę? bardzo proszę, przygotowałam 8 różnych opcji w różnych: cenach, kolorach, składach. potrzebujesz fajne buty ale muszą być wygodne, bo dużo chodzisz? mówisz - masz! możesz wybrać z 12 różnych par sneakersów, które przygotowałam. wystarczająco dużo, żebyś mógł wybrać parę w swoim stylu, ale nie tak wiele, żeby twój mózg dostał paraliżu decyzyjnego i nie mógł wybrać żadnej.</p>
-      <p>zerknij na kilka stron wydartych z przewodnika po stylu:</p>
-    </div>
-    <div class="sg-pages"><img src="images/style-guide-strony.jpg" alt="przykładowe strony z effortless style guide"></div>
-    <div class="sg-desc">
-      <h4 class="wide">nie musisz znać się na modzie. od tego jestem ja.</h4>
-      <p>od lat zajmuję się modą, kształcę się jako stylistka i pokazuję w sieci dlaczego jedne zestawy działają na naszą korzyść, a inne robią nam w życiu pod górę.</p>
-      <p>wierzę, że dobry styl nie polega na ślepym podążaniu za trendami, posiadaniu drogich ubrań czy kopiowaniu influencerów.</p>
-      <p>chodzi o zrozumienie kilku prostych zasad i umiejętności wykorzystania ich we własnej garderobie.</p>
-      <p>właśnie dlatego stworzyłam ten przewodnik - żeby ułatwić facetom tę sferę życia, z której niestety nie da się po prostu zrezygnować (i zostać miejskim naturystą) - i ułatwić ten proces po to, żebyś ty mógł iść robić rzeczy, na których się znasz i które są dla ciebie ważne - i w trakcie ich robienia wyglądał 10/10.</p>
-      <h4 class="wide">gotowy, żeby w końcu ogarnąć swoją szafę?</h4>
-      <p>nie potrzebujesz kolejnych przypadkowych zakupów. potrzebujesz przejrzystego planu, który będzie pierwszym krokiem do zmiany.</p>
-      <p>po zakupie otrzymasz przewodnik w formie pdf, z którego możesz korzystać od razu.</p>
-      <div class="product-buy">
-        <div class="price wide">249 zł</div>
-        <a class="btn dark" href="https://www.naffy.io/fashion-styling-claudia-zajac/effortless-style-guide-przewodnik-po-stylu-mezczyzna-jesien-2026" target="_blank" rel="noopener">kup przewodnik</a>
-      </div>
-    </div>
-
-    <div class="home-block">
-      <div class="steps-head">
-        <h3 class="mid wide">opinie</h3>
-        <span class="num">(01)</span>
-      </div>
-      <div class="quotes">
-        <blockquote><p>„niby ponad 100 stron, a wciągnąłem wszystko za jednym zamachem :) bardzo fajna część teoretyczna, której nie ma w e-bookach innych stylistów. praktyczna część z pomysłami na stylizacje podobała mi się, bo dzięki zdjęciom poglądowym nie była taka »na sucho« i już teraz wiem, co założyć na randkę, a co na spotkanie biznesowe.”</p><cite>marek</cite></blockquote>
-        <blockquote><p>„bardzo przydatny poradnik po ubraniach na jesień, ułatwił mi uzupełnienie braków w szafie, szczególnie dzięki zawartym w poradniku linkom do konkretnych ubrań i butów.”</p><cite>benjamin</cite></blockquote>
-        <blockquote><p>„hej klaudia, dostałem twój style guide wczoraj od ani i kurde, super robota, serio. najpierw tak mówię: nie potrzebuję żadnych nowych ubrań i wiem, w co się lubię ubierać, ale powiem ci, nawet nie myślałem o tylu rzeczach, o których tam piszesz, że np. ten podkoszulek mogę do spodni włożyć i z paskiem to kozak wygląda. zamówiłem nawet parę rzeczy i dam znać, jak przyjdą, dzięki.”</p><cite>patryk b.</cite></blockquote>
-        <blockquote><p>„fajną robotę robisz, dziękuję!!!”</p><cite>łukasz</cite></blockquote>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ content ============ -->
-  <section class="page" id="content">
-    <div class="meta"><span class="num">(06)</span><span>content</span><span>2027</span></div>
-    <div class="split">
-      <div>
-        <h2 class="big wide">content</h2>
-        <p class="lead">od 2021 roku tworzę kampanie i kontent dla marek fashion, beauty & lifestyle. jeśli chcesz ze mną współpracować, napisz – prześlę ci media kit i ofertę.</p>
-        <a class="mail" href="mailto:partnerships@claudiazajac.com">partnerships@claudiazajac.com</a>
-      </div>
-      <form class="contact-form" data-to="partnerships@claudiazajac.com" novalidate>
-        <span class="num">(współpraca z marką)</span>
-        <div class="field"><label for="p-name">imię <em>*</em></label><input id="p-name" name="name" autocomplete="name" required><div class="err">podaj swoje imię</div></div>
-        <div class="field"><label for="p-brand">marka <em>*</em></label><input id="p-brand" name="topic" autocomplete="organization" required><div class="err">podaj nazwę marki</div></div>
-        <div class="field"><label for="p-mail">twój e-mail <em>*</em></label><input id="p-mail" name="email" type="email" autocomplete="email" required><div class="err">podaj poprawny adres e-mail</div></div>
-        <div class="field"><label for="p-msg">wiadomość <em>*</em></label><textarea id="p-msg" name="message" rows="6" required placeholder="opisz krótko kampanię lub pomysł na współpracę"></textarea><div class="err">napisz kilka słów</div></div>
-        <button class="btn" type="submit">poproś o media kit i ofertę</button>
-        <p class="sent" hidden>dziękuję! otwieram twoją pocztę z gotową wiadomością do mnie.</p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ============ kontakt ============ -->
-  <section class="page" id="kontakt">
-    <div class="meta"><span class="num">(07)</span><span>kontakt</span><span>2027</span></div>
-    <div class="split">
-      <div>
-        <h2 class="big wide">kontakt</h2>
-        <p class="lead">masz nietypowe zlecenie, które nie pasuje do żadnej z usług? a może po prostu masz pytania i chcesz najpierw porozmawiać? napisz do mnie. odpowiadam na każdą wiadomość w ciągu 24h.</p>
-        <p class="lead">jeśli piszesz w sprawie współpracy przy kontencie, zapraszam do formularza w zakładce <a href="#content">content</a>.</p>
-        <div class="list-num">
-          <div><span class="num">styling</span><a href="mailto:styling@claudiazajac.com" style="text-transform:none">styling@claudiazajac.com</a></div>
-          <div><span class="num">content</span><a href="mailto:partnerships@claudiazajac.com" style="text-transform:none">partnerships@claudiazajac.com</a></div>
-        </div>
-      </div>
-      <form class="contact-form" id="contact-form" data-to="styling@claudiazajac.com" novalidate>
-        <span class="num">(napisz wiadomość)</span>
-        <div class="field"><label for="c-name">imię <em>*</em></label><input id="c-name" name="name" autocomplete="name" required><div class="err">podaj swoje imię</div></div>
-        <div class="field"><label for="c-mail">twój e-mail <em>*</em></label><input id="c-mail" name="email" type="email" autocomplete="email" required><div class="err">podaj poprawny adres e-mail</div></div>
-        <div class="field"><label for="c-topic">temat</label>
-          <select id="c-topic" name="topic">
-            <option>ogólne pytanie</option>
-            <option>personal</option>
-            <option>celebrity</option>
-            <option>photoshoots</option>
-          </select></div>
-        <div class="field"><label for="c-msg">wiadomość <em>*</em></label><textarea id="c-msg" name="message" rows="7" required></textarea><div class="err">napisz kilka słów</div></div>
-        <button class="btn" type="submit">wyślij wiadomość</button>
-        <p class="sent" hidden>dziękuję! otwieram twoją pocztę z gotową wiadomością do mnie.</p>
-      </form>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span class="wide" style="font-size:20px">claudia zając</span>
+    <span class="wide">claudia zajac</span>
     <span>personal & fashion stylist · <a href="mailto:styling@claudiazajac.com" style="text-transform:none">styling@claudiazajac.com</a></span>
-    <span class="num">2027</span>
+    <span>2027</span>
   </div>
 </footer>
 
-<!-- buy modal -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
-  <div class="sheet">
-    <button class="x" type="button" aria-label="zamknij" data-close>×</button>
-    <form id="buy-form" novalidate>
-      <h3 class="wide" id="m-title">zakup</h3>
-      <div class="sum"><span id="m-item">konsultacja</span><strong>699 zł</strong></div>
-      <div class="field"><label for="f-name">imię i nazwisko <em>*</em></label><input id="f-name" name="name" autocomplete="name" required><div class="err">podaj imię i nazwisko</div></div>
-      <div class="field"><label for="f-mail">e-mail <em>*</em></label><input id="f-mail" name="email" type="email" autocomplete="email" required><div class="err">podaj poprawny adres e-mail</div></div>
-      <div class="field"><label for="f-city">miasto <em>*</em></label><input id="f-city" name="city" list="cities" autocomplete="address-level2" required><div class="err">miasto jest obowiązkowe</div>
-        <datalist id="cities"><option value="warszawa"><option value="kraków"><option value="paryż"></datalist></div>
-      <button class="btn dark" type="submit">przejdź do płatności</button>
-      <p class="hint" style="margin-top:12px">pola z * są obowiązkowe.</p>
-    </form>
-    <div class="done" id="done">
-      <h3 class="wide">dziękuję!</h3>
-      <p style="margin-top:14px">to wersja robocza strony: w tym miejscu podłączymy płatność online i wybór terminu.</p>
-      <button class="btn dark" type="button" data-close>zamknij</button>
-    </div>
-  </div>
-</div>
-
 <script>
-  // tabs via hash
-  const pages = ['glowna','personal','style-guide','celebrity','photoshoots','content','kontakt'];
-  function show(){
-    const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'glowna';
-    document.querySelectorAll('section.page').forEach(s => s.classList.toggle('on', s.id === id));
-    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.p === id));
-  }
-  window.addEventListener('hashchange', () => { show(); window.scrollTo({top:0}); });
-  show();
-
-  // kobieta / mężczyzna
-  document.querySelectorAll('.choose button').forEach(b => b.addEventListener('click', () => {
-    const g = b.dataset.g;
-    document.querySelectorAll('.choose button').forEach(x => x.classList.toggle('on', x === b));
-    document.querySelectorAll('.gender-panel').forEach(p => p.classList.toggle('on', p.id === 'g-' + g));
-    document.getElementById('steps').hidden = false;
-    document.getElementById('hint').hidden = true;
-    document.getElementById('g-' + g).scrollIntoView({behavior:'smooth', block:'start'});
-  }));
-
-  // buy modal
-  const modal = document.getElementById('modal'), form = document.getElementById('buy-form'), done = document.getElementById('done');
-  document.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => {
-    document.getElementById('m-item').textContent = b.dataset.buy;
-    form.hidden = false; done.classList.remove('on'); form.reset();
-    form.querySelectorAll('.field').forEach(f => f.classList.remove('bad'));
-    modal.classList.add('on');
-    document.getElementById('f-name').focus();
-  }));
-  modal.addEventListener('click', e => { if (e.target === modal || e.target.hasAttribute('data-close')) modal.classList.remove('on'); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('on'); });
-  form.addEventListener('submit', e => {
+  // tymczasowo: brak narzędzia do newslettera, więc zapis odbywa się mailem na styling@claudiazajac.com.
+  // po wyborze narzędzia (mailerlite lub brevo) podepnij tu jego formularz i przywróć ekran „dziękuję”.
+  const f = document.getElementById('waitlist');
+  const TO = 'styling@claudiazajac.com';
+  f.addEventListener('submit', e => {
     e.preventDefault();
     let ok = true;
-    form.querySelectorAll('.field').forEach(f => {
-      const i = f.querySelector('input');
-      const bad = !i.value.trim() || !i.checkValidity();
-      f.classList.toggle('bad', bad);
-      if (bad) ok = false;
-    });
-    if (!ok) { form.querySelector('.field.bad input').focus(); return; }
-    form.hidden = true; done.classList.add('on');
-  });
-
-  // kontakt: walidacja i wysyłka (wersja robocza: otwiera pocztę z gotową wiadomością)
-  document.querySelectorAll('form.contact-form').forEach(cf => cf.addEventListener('submit', e => {
-    e.preventDefault();
-    let ok = true;
-    cf.querySelectorAll('.field').forEach(f => {
-      const i = f.querySelector('input,textarea');
+    f.querySelectorAll('.field').forEach(fl => {
+      const i = fl.querySelector('input[required]');
       if (!i) return;
-      const bad = !i.value.trim() || !i.checkValidity();
-      f.classList.toggle('bad', bad);
+      const bad = i.type === 'checkbox' ? !i.checked : (!i.value.trim() || !i.checkValidity());
+      fl.classList.toggle('bad', bad);
       if (bad) ok = false;
     });
-    if (!ok) { cf.querySelector('.field.bad input, .field.bad textarea').focus(); return; }
-    const d = new FormData(cf);
-    const subject = 'wiadomość ze strony: ' + d.get('topic');
-    const body = d.get('message') + '\n\n—\n' + d.get('name') + '\n' + d.get('email');
-    cf.querySelector('.sent').hidden = false;
-    location.href = 'mailto:' + cf.dataset.to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  }));
+    if (!ok) { f.querySelector('.field.bad input').focus(); return; }
+
+    const v = n => (f.elements[n].value || '').trim();
+    const subject = 'lista oczekujących: ' + v('name') + ' ' + v('lastname');
+    const body = [
+      'cześć claudia, chcę zapisać się na listę oczekujących.',
+      '',
+      'imię: ' + v('name'),
+      'nazwisko: ' + v('lastname'),
+      'e-mail: ' + v('email'),
+      'stylizacja dla: ' + f.querySelector('input[name=for]:checked').value,
+      'gdzie: ' + v('city'),
+      'co chcę zmienić: ' + (v('message') || '-'),
+      '',
+      'zgadzam się na otrzymywanie wiadomości e-mail o wolnych terminach i usługach personal stylist.'
+    ].join('\n');
+    const href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+    document.getElementById('mail-link').href = href;
+    document.getElementById('mail-text').value = 'temat: ' + subject + '\n\n' + body;
+    f.hidden = true;
+    const done = document.getElementById('done');
+    done.classList.add('on');
+    done.focus();
+    window.location.href = href;
+  });
+  document.getElementById('copy').addEventListener('click', ev => {
+    const t = document.getElementById('mail-text');
+    const ok = () => { ev.target.textContent = 'skopiowano'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok, () => { t.select(); document.execCommand('copy'); ok(); });
+    else { t.select(); document.execCommand('copy'); ok(); }
+  });
 </script>
 </body>
 </html>
