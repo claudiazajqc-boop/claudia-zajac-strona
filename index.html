@@ -181,10 +181,15 @@
           <div class="field"><label class="consent"><input type="checkbox" id="w-ok" required><span>zgadzam się na otrzymywanie od claudii zajac wiadomości e-mail o wolnych terminach i usługach personal stylist. zgodę mogę wycofać w każdej chwili. <em>*</em></span></label><div class="err">zaznacz zgodę, żebym mogła do ciebie napisać</div></div>
           <button class="btn" type="submit">zapisz mnie na listę</button>
         </form>
+        <div class="done" id="ok" tabindex="-1">
+          <span class="num">(jeszcze jeden krok)</span>
+          <h3>dziękuję! sprawdź skrzynkę</h3>
+          <p>wysłałam ci e-mail z linkiem potwierdzającym. kliknij go, a trafisz na listę oczekujących. jeśli nie widzisz wiadomości, zajrzyj do spamu lub zakładki „oferty”.</p>
+        </div>
         <div class="done" id="done" tabindex="-1">
           <span class="num">(jeszcze jeden krok)</span>
           <h3>wyślij maila, żeby zapisać się na listę</h3>
-          <p>twoje zgłoszenie <strong>nie zostało jeszcze wysłane</strong>. otworzyłam dla ciebie gotową wiadomość do <span class="addr">styling@claudiazajac.com</span>. wystarczy kliknąć „wyślij” w swojej poczcie. dopiero wtedy trafisz na listę.</p>
+          <p>coś poszło nie tak i twoje zgłoszenie <strong>nie zostało wysłane</strong>. otworzyłam dla ciebie gotową wiadomość do <span class="addr">styling@claudiazajac.com</span>. wystarczy kliknąć „wyślij” w swojej poczcie.</p>
           <a class="btn" id="mail-link" href="mailto:styling@claudiazajac.com">otwórz gotowego maila</a>
           <div class="alt">
             <p style="margin:0">nie otworzyła się poczta? skopiuj treść poniżej i wyślij ją na <span class="addr">styling@claudiazajac.com</span> z tematem „lista oczekujących”.</p>
@@ -207,11 +212,12 @@
 </footer>
 
 <script>
-  // tymczasowo: brak narzędzia do newslettera, więc zapis odbywa się mailem na styling@claudiazajac.com.
-  // po wyborze narzędzia (mailerlite lub brevo) podepnij tu jego formularz i przywróć ekran „dziękuję”.
+  // zapis do brevo (lista „lista oczekujących”, podwójne potwierdzenie e-mailem).
+  // jeśli brevo nie odpowie, awaryjnie otwiera się gotowy mail na styling@claudiazajac.com.
+  const BREVO = 'https://a08bb077.sibforms.com/serve/MUIFACZJ4tf-kDl7rfQEL2V9bdlSEkPDYHtEyiowooMpGwc6jmS-ZsnmlfcRWdCdSMu63HK5qSXg4btpxbaK5no24jidVuVAN76x-QdX__1U-U9N4rICLW4om0pTlP0YPBxOnxLGKu9LkPzUoM7KobA3sDMYaJ469cyQHYMi9np2IKcXH3qTNLU22kx8bVUKizor9gDojwWawCiAcg==';
   const f = document.getElementById('waitlist');
   const TO = 'styling@claudiazajac.com';
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     let ok = true;
     f.querySelectorAll('.field').forEach(fl => {
@@ -224,6 +230,26 @@
     if (!ok) { f.querySelector('.field.bad input').focus(); return; }
 
     const v = n => (f.elements[n].value || '').trim();
+    const btn = f.querySelector('button[type=submit]');
+    btn.disabled = true;
+    try {
+      const d = new FormData();
+      d.append('EMAIL', v('email'));
+      d.append('FIRSTNAME', v('name'));
+      d.append('LASTNAME', v('lastname'));
+      d.append('email_address_check', '');
+      d.append('locale', 'pl');
+      d.append('html_type', 'simple');
+      await fetch(BREVO, { method: 'POST', mode: 'no-cors', body: d });
+      f.hidden = true;
+      const okBox = document.getElementById('ok');
+      okBox.classList.add('on');
+      okBox.focus();
+      return;
+    } catch (err) {
+      btn.disabled = false;
+    }
+
     const subject = 'lista oczekujących: ' + v('name') + ' ' + v('lastname');
     const body = [
       'cześć claudia, chcę zapisać się na listę oczekujących.',
