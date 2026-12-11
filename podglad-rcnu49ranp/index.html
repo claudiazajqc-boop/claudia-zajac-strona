@@ -248,7 +248,7 @@
         <a href="#glowna" data-p="glowna">główna</a>
         <a href="#personal" data-p="personal">personal</a>
         <a href="#voucher" data-p="voucher">voucher</a>
-        <a href="#style-guide" data-p="style-guide">style guide</a>
+        <a href="#e-booki" data-p="e-booki">e-booki</a>
         <a href="#celebrity" data-p="celebrity">celebrity</a>
         <a href="#photoshoots" data-p="photoshoots">photoshoots</a>
         <a href="#content" data-p="content">content</a>
@@ -292,9 +292,9 @@
           <p>stylizacja dla kobiet i mężczyzn: konsultacja, przegląd szafy, zakupy stacjonarne i online, stylizacje na okazje i gotowe zestawy.</p>
           <span class="more">zobacz →</span>
         </a>
-        <a href="#style-guide" class="node">
+        <a href="#e-booki" class="node">
           <span class="n num">(b)</span>
-          <h5>style guide</h5>
+          <h5>e-booki</h5>
           <p>przewodnik po stylu w pdf z gotowymi stylizacjami i linkami do zakupów. teraz: effortless style guide dla mężczyzn.</p>
           <span class="more">zobacz →</span>
         </a>
@@ -576,10 +576,10 @@
     </div>
   </section>
 
-  <!-- ============ style guide ============ -->
-  <section class="page" id="style-guide">
-    <div class="meta"><span class="num">(04)</span><span>style guide</span><span>2027</span></div>
-    <h2 class="big wide" style="margin-top:30px">style<br>guide</h2>
+  <!-- ============ e-booki ============ -->
+  <section class="page" id="e-booki">
+    <div class="meta"><span class="num">(04)</span><span>e-booki</span><span>2027</span></div>
+    <h2 class="big wide" style="margin-top:30px">e-booki</h2>
     <p class="lead">przewodnik po stylu w pdf: konkretne zasady, gotowe stylizacje i sprawdzone linki do zakupów. dla tych, którzy chcą zacząć ubierać się lepiej samodzielnie, w swoim tempie.</p>
 
     <div class="product">
@@ -741,7 +741,8 @@
 
 <script>
   // tabs via hash
-  const pages = ['glowna','personal','voucher','style-guide','celebrity','photoshoots','content','kontakt'];
+  const pages = ['glowna','personal','voucher','e-booki','celebrity','photoshoots','content','kontakt'];
+  if (location.hash === '#style-guide') history.replaceState(null, '', '#e-booki');
   function show(){
     const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'glowna';
     document.querySelectorAll('section.page').forEach(s => s.classList.toggle('on', s.id === id));
