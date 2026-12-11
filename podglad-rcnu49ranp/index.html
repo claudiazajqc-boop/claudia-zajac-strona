@@ -173,6 +173,24 @@
   .v-info{max-width:760px;margin-top:56px}
   .v-info h4{font-stretch:125%;font-weight:800;font-size:18px;margin-bottom:10px}
 
+  /* więcej + podstrony personal */
+  .node .more-btn{display:inline-block;margin-top:16px;border:2px solid var(--ink);padding:8px 14px;font-stretch:125%;font-weight:800;font-size:14px;text-decoration:none;color:var(--ink);transition:background .2s,color .2s}
+  .node .more-btn:hover{background:var(--red);border-color:var(--red);color:var(--cream)}
+  .back{display:inline-block;margin-top:26px;font-size:15px;text-decoration:none;border-bottom:2px solid var(--ink)}
+  .sub-body{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;margin-top:48px;border-top:3px solid var(--ink);padding-top:40px}
+  .sub-body p+p{margin-top:16px}
+  .sub-body h4{font-stretch:125%;font-weight:800;font-size:18px;margin:34px 0 10px}
+  .sub-body ul{list-style:none}
+  .sub-body li{padding:8px 0 8px 22px;border-bottom:1px solid #d8d0c4;position:relative}
+  .sub-body li:before{content:"";position:absolute;left:0;top:17px;width:8px;height:8px;background:var(--red)}
+  .sub-body .buy .price{font-size:clamp(30px,3.4vw,46px);white-space:nowrap}
+  .sub-body .buy .btn{margin-top:8px}
+  .soon{margin-top:56px;border:3px solid var(--ink);padding:clamp(28px,5vw,60px);text-align:left}
+  .soon .big{color:var(--red)}
+  .code{display:inline-block;margin-top:6px;background:var(--cream);color:var(--red);padding:6px 12px;font-stretch:125%;font-weight:800;text-transform:none;letter-spacing:.02em}
+  .v-single{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px;border-top:3px solid var(--ink);padding-top:40px;align-items:start}
+  .v-single .v-info{margin-top:0}
+
   /* główna */
   #glowna{padding-top:22px}
   .home-intro{margin-top:100px}
@@ -229,7 +247,7 @@
     .addon{grid-column:auto;max-width:none;margin-top:20px}
     .side-sq{display:none}
     .offer{grid-template-columns:1fr}
-    .vouchers,.v-amounts{grid-template-columns:1fr;gap:24px}
+    .vouchers,.v-amounts,.sub-body,.v-single{grid-template-columns:1fr;gap:28px}
     .product,.quotes{grid-template-columns:1fr;gap:28px}
     .home-intro,.home-block{margin-top:64px}
       .contact-form{padding:20px}
@@ -255,7 +273,7 @@
         <a href="#e-booki" data-p="e-booki">e-booki</a>
         <a href="#celebrity" data-p="celebrity">celebrity</a>
         <a href="#photoshoots" data-p="photoshoots">photoshoots</a>
-        <a href="#content" data-p="content">content</a>
+        <a href="#collab" data-p="collab">współpraca/collab</a>
         <a href="#voucher" data-p="voucher">voucher</a>
         <a href="#kontakt" data-p="kontakt">kontakt</a>
       </nav>
@@ -315,9 +333,9 @@
           <p>stylizacja sesji zdjęciowych: edytoriale, kampanie, lookbooki i sesje wizerunkowe, od moodboardu po pracę na planie.</p>
           <span class="more">zobacz →</span>
         </a>
-        <a href="#content" class="node">
+        <a href="#collab" class="node">
           <span class="n num">(e)</span>
-          <h5>content</h5>
+          <h5>współpraca/collab</h5>
           <p>współprace z markami i tworzenie kontentu w social mediach dla marek fashion, beauty & lifestyle.</p>
           <span class="more">zobacz →</span>
         </a>
@@ -468,6 +486,7 @@
             <h5>przegląd szafy<br>online & stacjonarnie</h5>
             <p>przeglądamy twoją szafę na google meet albo u ciebie w domu. decydujemy, co idzie z tobą dalej, co sprzedać, a co oddać, i kończymy z listą braków. trzy warianty: mini, maxi i total, zależnie od wielkości szafy.</p>
             <div class="range">999–2999 zł</div>
+            <a class="more-btn" href="#przeglad-szafy">więcej →</a>
           </div>
           <div class="node">
             <span class="opt">opcjonalnie</span>
@@ -475,6 +494,7 @@
             <h5>zakupy<br>online & stacjonarnie</h5>
             <p>przemyślane zakupy z listą braków: linki do zakupu wybrane dla ciebie online albo 4–5 godzin zakupów razem w warszawie, krakowie lub paryżu, z trasą przygotowaną wcześniej.</p>
             <div class="range">699–2999 zł</div>
+            <a class="more-btn" href="#zakupy">więcej →</a>
           </div>
           <div class="node">
             <span class="opt">opcjonalnie</span>
@@ -482,6 +502,7 @@
             <h5>stylizowanie<br>okazjonalne</h5>
             <p>stylizacja na ważne wydarzenie albo kilka okazji: wesele, galę, wystąpienie, wyjazd służbowy. po ankiecie i krótkiej rozmowie dostajesz propozycje kompletnych zestawów z linkami.</p>
             <div class="range">od 999 zł</div>
+            <a class="more-btn" href="#stylizowanie-okazjonalne">więcej →</a>
           </div>
         </div>
 
@@ -493,6 +514,7 @@
             <h5>zestawy</h5>
             <p>po przeglądzie szafy albo zakupach robisz zdjęcia swoich ubrań, a ja układam z nich gotowe zestawy. każdego ranka wiesz, co założyć, bez stania przed szafą. pakiet 10–20 albo 25–40 zestawów.</p>
             <div class="range">499–799 zł</div>
+            <a class="more-btn" href="#zestawy">więcej →</a>
           </div>
         </div>
 
@@ -509,34 +531,176 @@
   <section class="page" id="voucher">
     <div class="meta"><span class="num">(07)</span><span>voucher</span><span>2027</span></div>
     <h2 class="big wide" style="margin-top:30px">voucher</h2>
-    <p class="lead">podaruj komuś bliskiemu styl, który do niego pasuje. wybierz voucher na konsultację albo na kwotę, którą obdarowana osoba wykorzysta na dowolną usługę personal.</p>
+    <p class="lead">podaruj komuś bliskiemu styl, który do niego pasuje: voucher na konsultację, pierwszy krok do szafy, w której wszystko do siebie pasuje.</p>
 
-    <div class="vouchers">
+    <div class="v-single">
       <div class="buy">
-        <span class="num" style="display:block">(01) voucher na konsultację</span>
+        <span class="num" style="display:block">voucher na konsultację</span>
         <div class="price wide">699 zł</div>
-        <div class="facts">konsultacja 1,5 h · spotkanie online · <span class="pg">personal guide</span> po spotkaniu</div>
-        <button class="btn" type="button" data-buy="voucher na konsultację" data-price="699 zł">kup voucher</button>
-        <p class="note">idealny prezent na start: obdarowana osoba sama wybiera termin konsultacji.</p>
+        <div class="facts">konsultacja 1,5 h · spotkanie online · <span class="pg">personal guide</span> po spotkaniu · wysyłka do domu w ładnym pudełku</div>
+        <p style="font-size:15px">-10% z kodem <span class="code">podchoinke10</span></p>
+        <button class="btn" type="button" style="margin-top:22px" data-buy="voucher na konsultację" data-price="699 zł" data-ship>kup voucher</button>
+        <p class="note">idealny prezent pod choinkę: obdarowana osoba sama wybiera termin konsultacji.</p>
       </div>
-      <div>
-        <span class="num">(02) voucher kwotowy</span>
-        <div class="v-amounts" style="margin-top:16px">
-          <div class="node"><span class="n num">(a)</span><h5>voucher</h5><div class="price wide">499 zł</div><button class="btn dark" type="button" data-buy="voucher kwotowy" data-price="499 zł">kup voucher</button></div>
-          <div class="node"><span class="n num">(b)</span><h5>voucher</h5><div class="price wide">699 zł</div><button class="btn dark" type="button" data-buy="voucher kwotowy" data-price="699 zł">kup voucher</button></div>
-          <div class="node"><span class="n num">(c)</span><h5>voucher</h5><div class="price wide">1499 zł</div><button class="btn dark" type="button" data-buy="voucher kwotowy" data-price="1499 zł">kup voucher</button></div>
-          <div class="node"><span class="n num">(d)</span><h5>voucher</h5><div class="price wide">2499 zł</div><button class="btn dark" type="button" data-buy="voucher kwotowy" data-price="2499 zł">kup voucher</button></div>
+      <div class="v-info">
+        <h4>jak to działa</h4>
+        <div class="list-num">
+          <div><span class="num">(01)</span><span>kupujesz voucher online, a z kodem <span class="code" style="background:var(--soft)">podchoinke10</span> płacisz 10% mniej</span></div>
+          <div><span class="num">(02)</span><span>wysyłam ci voucher do domu w ładnym pudełku, gotowy do podarowania</span></div>
+          <div><span class="num">(03)</span><span>obdarowana osoba kontaktuje się ze mną i umawia termin konsultacji</span></div>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="v-info">
-      <h4>jak to działa</h4>
-      <div class="list-num">
-        <div><span class="num">(01)</span><span>wybierasz voucher i płacisz online</span></div>
-        <div><span class="num">(02)</span><span>dostajesz voucher na e-mail, gotowy do wydrukowania albo przesłania dalej</span></div>
-        <div><span class="num">(03)</span><span>obdarowana osoba kontaktuje się ze mną i umawia termin</span></div>
+  <!-- ============ personal · przeglad-szafy ============ -->
+  <section class="page" id="przeglad-szafy" data-parent="personal">
+    <div class="meta"><span class="num">(02 · a)</span><span>personal</span><span>2027</span></div>
+    <a class="back" href="#personal">← wróć do personal</a>
+    <h2 class="big wide" style="margin-top:24px">przegląd szafy<br>online & stacjonarnie</h2>
+    <p class="lead">porządek w szafie, który zostaje z tobą na dłużej: wiesz, co masz, co do ciebie pasuje i czego naprawdę brakuje.</p>
+    <div class="sub-body">
+      <div>
+        <div>
+          <p>przeglądamy twoją szafę razem: na google meet albo u ciebie w domu. bierzemy do ręki rzecz po rzeczy i decydujemy, co idzie z tobą dalej, co warto sprzedać, a co oddać.</p>
+          <p>opieram się na tym, co ustaliłyśmy na konsultacji i w twoim <span class="pg">personal guide</span>: twojej sylwetce, rolach i stylu, do którego zmierzasz. dzięki temu nie oceniamy ubrań według trendów, tylko według tego, czy pracują dla ciebie.</p>
+          <p>kończymy z listą braków, czyli konkretnymi rzeczami, które domkną twoją szafę. to najlepszy punkt wyjścia do przemyślanych zakupów.</p>
+        </div>
+        <h4>jak to wygląda</h4>
+        <ul>
+            <li>wybierasz wariant: mini, maxi lub total, zależnie od wielkości szafy</li>
+            <li>umawiamy się online albo u ciebie w domu</li>
+            <li>przeglądamy ubrania i decydujemy: zostaje, do sprzedania albo do oddania</li>
+            <li>dostajesz listę braków na kolejne zakupy</li>
+        </ul>
+        <h4>dla kogo</h4>
+        <ul>
+            <li>masz pełną szafę, a i tak nie masz co na siebie włożyć</li>
+            <li>twoja sylwetka albo życie się zmieniły i ubrania przestały pasować</li>
+            <li>chcesz kupować mniej, ale trafniej</li>
+        </ul>
       </div>
+      <aside>
+        <div class="buy">
+          <span class="num">(a) przegląd szafy online & stacjonarnie</span>
+          <div class="price wide">999–2999 zł</div>
+          <div class="facts">trzy warianty: mini, maxi i total, zależnie od wielkości szafy · online lub u ciebie w domu</div>
+          <a class="btn" href="#personal">zacznij od konsultacji</a>
+          <p class="note">ta usługa odblokowuje się po konsultacji. po niej rezerwujesz ją bezpośrednio, bez kolejnej konsultacji. koszty dodatkowe (dojazd, krawcowa, zakup ubrań) zawsze osobno.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ personal · zakupy ============ -->
+  <section class="page" id="zakupy" data-parent="personal">
+    <div class="meta"><span class="num">(02 · b)</span><span>personal</span><span>2027</span></div>
+    <a class="back" href="#personal">← wróć do personal</a>
+    <h2 class="big wide" style="margin-top:24px">zakupy<br>online & stacjonarnie</h2>
+    <p class="lead">przemyślane zakupy z listą braków w ręku, bez przypadkowych rzeczy, które potem wiszą z metką.</p>
+    <div class="sub-body">
+      <div>
+        <div>
+          <p>zakupy robimy na podstawie listy braków i twojego <span class="pg">personal guide</span>, więc każda rzecz ma swoje miejsce w twojej szafie i łączy się z tym, co już masz.</p>
+          <p>online wybieram dla ciebie konkretne rzeczy i wysyłam ci linki do zakupu. stacjonarnie spędzamy razem 4–5 godzin w warszawie, krakowie lub paryżu, a trasę po sklepach przygotowuję wcześniej, żeby nie tracić czasu.</p>
+        </div>
+        <h4>jak to wygląda</h4>
+        <ul>
+            <li>ustalamy budżet i priorytety z listy braków</li>
+            <li>wybierasz zakupy online albo spotkanie na miejscu</li>
+            <li>online dostajesz linki do rzeczy wybranych dla ciebie</li>
+            <li>stacjonarnie idziemy razem przygotowaną wcześniej trasą</li>
+        </ul>
+        <h4>dla kogo</h4>
+        <ul>
+            <li>chcesz uzupełnić szafę po przeglądzie</li>
+            <li>nie lubisz zakupów albo nie masz na nie czasu</li>
+            <li>chcesz w końcu kupować rzeczy, które naprawdę nosisz</li>
+        </ul>
+      </div>
+      <aside>
+        <div class="buy">
+          <span class="num">(b) zakupy online & stacjonarnie</span>
+          <div class="price wide">699–2999 zł</div>
+          <div class="facts">online: linki wybrane dla ciebie · stacjonarnie: 4–5 h zakupów razem w warszawie, krakowie lub paryżu</div>
+          <a class="btn" href="#personal">zacznij od konsultacji</a>
+          <p class="note">ta usługa odblokowuje się po konsultacji. po niej rezerwujesz ją bezpośrednio, bez kolejnej konsultacji. koszty dodatkowe (dojazd, krawcowa, zakup ubrań) zawsze osobno.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ personal · stylizowanie-okazjonalne ============ -->
+  <section class="page" id="stylizowanie-okazjonalne" data-parent="personal">
+    <div class="meta"><span class="num">(02 · c)</span><span>personal</span><span>2027</span></div>
+    <a class="back" href="#personal">← wróć do personal</a>
+    <h2 class="big wide" style="margin-top:24px">stylizowanie<br>okazjonalne</h2>
+    <p class="lead">kompletna stylizacja na ważne wydarzenie albo kilka okazji, bez stresu i szukania na ostatnią chwilę.</p>
+    <div class="sub-body">
+      <div>
+        <div>
+          <p>masz przed sobą wesele, galę, ważne wystąpienie albo wyjazd służbowy? przygotowuję dla ciebie stylizację dopasowaną do okazji, twojej sylwetki i tego, jak chcesz się tego dnia czuć.</p>
+          <p>zaczynamy od ankiety i krótkiej rozmowy. potem dostajesz propozycje kompletnych zestawów z linkami do zakupu: od ubrań, przez buty, po dodatki.</p>
+        </div>
+        <h4>jak to wygląda</h4>
+        <ul>
+            <li>wypełniasz krótką ankietę o okazji, dress codzie i swoich preferencjach</li>
+            <li>rozmawiamy krótko o szczegółach</li>
+            <li>dostajesz propozycje kompletnych zestawów z linkami</li>
+        </ul>
+        <h4>dla kogo</h4>
+        <ul>
+            <li>masz ważne wydarzenie i chcesz wyglądać na nie najlepiej</li>
+            <li>czeka cię kilka okazji z rzędu, na przykład sezon wesel</li>
+            <li>nie masz czasu, żeby samodzielnie szukać stylizacji</li>
+        </ul>
+      </div>
+      <aside>
+        <div class="buy">
+          <span class="num">(c) stylizowanie okazjonalne</span>
+          <div class="price wide">od 999 zł</div>
+          <div class="facts">wesele, gala, wystąpienie, wyjazd służbowy · jedna albo kilka okazji</div>
+          <a class="btn" href="#personal">zacznij od konsultacji</a>
+          <p class="note">ta usługa odblokowuje się po konsultacji. po niej rezerwujesz ją bezpośrednio, bez kolejnej konsultacji. koszty dodatkowe (dojazd, krawcowa, zakup ubrań) zawsze osobno.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ personal · zestawy ============ -->
+  <section class="page" id="zestawy" data-parent="personal">
+    <div class="meta"><span class="num">(02 · d)</span><span>personal</span><span>2027</span></div>
+    <a class="back" href="#personal">← wróć do personal</a>
+    <h2 class="big wide" style="margin-top:24px">zestawy</h2>
+    <p class="lead">gotowe zestawy z twoich własnych ubrań, żeby każdego ranka wiedzieć, co założyć.</p>
+    <div class="sub-body">
+      <div>
+        <div>
+          <p>po przeglądzie szafy albo zakupach robisz zdjęcia swoich ubrań, a ja układam z nich gotowe zestawy na różne okazje: do pracy, na weekend, na wyjścia.</p>
+          <p>dzięki temu wykorzystujesz to, co już masz, i nie stoisz rano przed szafą. zestawy możesz zapisać w telefonie i wracać do nich, kiedy chcesz.</p>
+        </div>
+        <h4>jak to wygląda</h4>
+        <ul>
+            <li>wybierasz pakiet: 10–20 albo 25–40 zestawów</li>
+            <li>robisz zdjęcia swoich ubrań</li>
+            <li>dostajesz gotowe zestawy ułożone z twojej szafy</li>
+        </ul>
+        <h4>dla kogo</h4>
+        <ul>
+            <li>jesteś po przeglądzie szafy albo zakupach</li>
+            <li>chcesz w pełni wykorzystać ubrania, które masz</li>
+            <li>nie chcesz codziennie zastanawiać się, co założyć</li>
+        </ul>
+      </div>
+      <aside>
+        <div class="buy">
+          <span class="num">(d) zestawy</span>
+          <div class="price wide">499–799 zł</div>
+          <div class="facts">pakiet 10–20 albo 25–40 zestawów · dodatek do przeglądu szafy lub zakupów</div>
+          <a class="btn" href="#personal">zacznij od konsultacji</a>
+          <p class="note">ta usługa odblokowuje się po konsultacji. po niej rezerwujesz ją bezpośrednio, bez kolejnej konsultacji. koszty dodatkowe (dojazd, krawcowa, zakup ubrań) zawsze osobno.</p>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -588,6 +752,20 @@
     <h2 class="big wide" style="margin-top:30px">e-booki</h2>
     <p class="lead">przewodnik po stylu w pdf: konkretne zasady, gotowe stylizacje i sprawdzone linki do zakupów. dla tych, którzy chcą zacząć ubierać się lepiej samodzielnie, w swoim tempie.</p>
 
+    <div class="choose" role="tablist" id="eb-choose">
+      <button type="button" data-eb="k" role="tab">kobieta <small>(01)</small></button>
+      <button type="button" data-eb="m" role="tab" class="on">mężczyzna <small>(02)</small></button>
+    </div>
+
+    <div class="eb-panel" id="eb-k" hidden>
+      <div class="soon">
+        <span class="num">(01) kobieta</span>
+        <h3 class="big wide" style="margin-top:14px">męski styl<br>w kobiecym<br>wydaniu</h3>
+        <p class="lead">coming soon</p>
+      </div>
+    </div>
+
+    <div class="eb-panel" id="eb-m">
     <div class="product">
       <div class="product-img"><img src="../images/style-guide-men.jpg" alt="okładka effortless style guide mężczyzna jesień/zima 2026/2027"></div>
       <div class="product-info">
@@ -660,14 +838,15 @@
         <blockquote><p>„fajną robotę robisz, dziękuję!!!”</p><cite>łukasz</cite></blockquote>
       </div>
     </div>
+    </div>
   </section>
 
-  <!-- ============ content ============ -->
-  <section class="page" id="content">
-    <div class="meta"><span class="num">(06)</span><span>content</span><span>2027</span></div>
+  <!-- ============ współpraca/collab ============ -->
+  <section class="page" id="collab">
+    <div class="meta"><span class="num">(06)</span><span>współpraca/collab</span><span>2027</span></div>
     <div class="split">
       <div>
-        <h2 class="big wide">content</h2>
+        <h2 class="big wide">współpraca/<br>collab</h2>
         <p class="lead">od 2021 roku tworzę kampanie i kontent dla marek fashion, beauty & lifestyle. jeśli chcesz ze mną współpracować, napisz – prześlę ci media kit i ofertę.</p>
         <a class="mail" href="mailto:partnerships@claudiazajac.com">partnerships@claudiazajac.com</a>
       </div>
@@ -690,10 +869,10 @@
       <div>
         <h2 class="big wide">kontakt</h2>
         <p class="lead">masz nietypowe zlecenie, które nie pasuje do żadnej z usług? a może po prostu masz pytania i chcesz najpierw porozmawiać? napisz do mnie. odpowiadam na każdą wiadomość w ciągu 24h.</p>
-        <p class="lead">jeśli piszesz w sprawie współpracy przy kontencie, zapraszam do formularza w zakładce <a href="#content">content</a>.</p>
+        <p class="lead">jeśli piszesz w sprawie współpracy przy kontencie, zapraszam do formularza w zakładce <a href="#collab">współpraca/collab</a>.</p>
         <div class="list-num">
           <div><span class="num">styling</span><a href="mailto:styling@claudiazajac.com" style="text-transform:none">styling@claudiazajac.com</a></div>
-          <div><span class="num">content</span><a href="mailto:partnerships@claudiazajac.com" style="text-transform:none">partnerships@claudiazajac.com</a></div>
+          <div><span class="num">collab</span><a href="mailto:partnerships@claudiazajac.com" style="text-transform:none">partnerships@claudiazajac.com</a></div>
         </div>
       </div>
       <form class="contact-form" id="contact-form" data-to="styling@claudiazajac.com" novalidate>
@@ -734,6 +913,7 @@
       <div class="field"><label for="f-mail">e-mail <em>*</em></label><input id="f-mail" name="email" type="email" autocomplete="email" required><div class="err">podaj poprawny adres e-mail</div></div>
       <div class="field"><label for="f-city">miasto <em>*</em></label><input id="f-city" name="city" list="cities" autocomplete="address-level2" required><div class="err">miasto jest obowiązkowe</div>
         <datalist id="cities"><option value="warszawa"><option value="kraków"><option value="paryż"></datalist></div>
+      <div class="field" id="ship-field" hidden><label for="f-addr">adres do wysyłki vouchera <em>*</em></label><input id="f-addr" name="address" autocomplete="street-address"><div class="err">podaj adres do wysyłki</div></div>
       <button class="btn dark" type="submit">przejdź do płatności</button>
       <p class="hint" style="margin-top:12px">pola z * są obowiązkowe.</p>
     </form>
@@ -747,24 +927,34 @@
 
 <script>
   // tabs via hash
-  const pages = ['glowna','personal','e-booki','celebrity','photoshoots','content','voucher','kontakt'];
-  if (location.hash === '#style-guide') history.replaceState(null, '', '#e-booki');
+  const pages = ['glowna','personal','e-booki','celebrity','photoshoots','collab','voucher','kontakt','przeglad-szafy','zakupy','stylizowanie-okazjonalne','zestawy'];
+  const old = {'#style-guide':'#e-booki','#content':'#collab'};
+  if (old[location.hash]) history.replaceState(null, '', old[location.hash]);
   function show(){
     const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'glowna';
     document.querySelectorAll('section.page').forEach(s => s.classList.toggle('on', s.id === id));
-    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.p === id));
+    const navId = document.getElementById(id).dataset.parent || id;
+    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.p === navId));
+    if (id === 'personal' && sessionStorage.getItem('g') && !document.querySelector('.choose button.on[data-g]')) pick(sessionStorage.getItem('g'), false);
   }
-  window.addEventListener('hashchange', () => { show(); window.scrollTo({top:0}); });
-  show();
+  window.addEventListener('hashchange', () => { if (old[location.hash]) { location.replace(old[location.hash]); return; } show(); window.scrollTo({top:0}); });
 
   // kobieta / mężczyzna
-  document.querySelectorAll('.choose button').forEach(b => b.addEventListener('click', () => {
-    const g = b.dataset.g;
-    document.querySelectorAll('.choose button').forEach(x => x.classList.toggle('on', x === b));
+  function pick(g, scroll){
+    document.querySelectorAll('.choose button[data-g]').forEach(x => x.classList.toggle('on', x.dataset.g === g));
     document.querySelectorAll('.gender-panel').forEach(p => p.classList.toggle('on', p.id === 'g-' + g));
     document.getElementById('steps').hidden = false;
     document.getElementById('hint').hidden = true;
-    document.getElementById('g-' + g).scrollIntoView({behavior:'smooth', block:'start'});
+    sessionStorage.setItem('g', g);
+    if (scroll) document.getElementById('g-' + g).scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  document.querySelectorAll('.choose button[data-g]').forEach(b => b.addEventListener('click', () => pick(b.dataset.g, true)));
+  show();
+
+  // e-booki: kobieta / mężczyzna
+  document.querySelectorAll('[data-eb]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-eb]').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.eb-panel').forEach(p => p.hidden = p.id !== 'eb-' + b.dataset.eb);
   }));
 
   // buy modal
@@ -772,6 +962,9 @@
   document.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => {
     document.getElementById('m-item').textContent = b.dataset.buy;
     document.getElementById('m-price').textContent = b.dataset.price || '699 zł';
+    const ship = b.hasAttribute('data-ship');
+    document.getElementById('ship-field').hidden = !ship;
+    document.getElementById('f-addr').required = ship;
     form.hidden = false; done.classList.remove('on'); form.reset();
     form.querySelectorAll('.field').forEach(f => f.classList.remove('bad'));
     modal.classList.add('on');
@@ -783,6 +976,7 @@
     e.preventDefault();
     let ok = true;
     form.querySelectorAll('.field').forEach(f => {
+      if (f.hidden) { f.classList.remove('bad'); return; }
       const i = f.querySelector('input');
       const bad = !i.value.trim() || !i.checkValidity();
       f.classList.toggle('bad', bad);
