@@ -247,11 +247,11 @@
       <nav>
         <a href="#glowna" data-p="glowna">główna</a>
         <a href="#personal" data-p="personal">personal</a>
-        <a href="#voucher" data-p="voucher">voucher</a>
         <a href="#e-booki" data-p="e-booki">e-booki</a>
         <a href="#celebrity" data-p="celebrity">celebrity</a>
         <a href="#photoshoots" data-p="photoshoots">photoshoots</a>
         <a href="#content" data-p="content">content</a>
+        <a href="#voucher" data-p="voucher">voucher</a>
         <a href="#kontakt" data-p="kontakt">kontakt</a>
       </nav>
     </div>
@@ -501,7 +501,7 @@
 
   <!-- ============ voucher ============ -->
   <section class="page" id="voucher">
-    <div class="meta"><span class="num">(03)</span><span>voucher</span><span>2027</span></div>
+    <div class="meta"><span class="num">(07)</span><span>voucher</span><span>2027</span></div>
     <h2 class="big wide" style="margin-top:30px">voucher</h2>
     <p class="lead">podaruj komuś bliskiemu styl, który do niego pasuje. wybierz voucher na konsultację albo na kwotę, którą obdarowana osoba wykorzysta na dowolną usługę personal.</p>
 
@@ -536,7 +536,7 @@
 
   <!-- ============ celebrity ============ -->
   <section class="page" id="celebrity">
-    <div class="meta"><span class="num">(05)</span><span>celebrity</span><span>2027</span></div>
+    <div class="meta"><span class="num">(04)</span><span>celebrity</span><span>2027</span></div>
     <div class="split">
       <div>
         <h2 class="big wide">celebrity<br>styling</h2>
@@ -557,7 +557,7 @@
 
   <!-- ============ photoshoots ============ -->
   <section class="page" id="photoshoots">
-    <div class="meta"><span class="num">(06)</span><span>photoshoots</span><span>2027</span></div>
+    <div class="meta"><span class="num">(05)</span><span>photoshoots</span><span>2027</span></div>
     <div class="split">
       <div class="hero side-hero"><img class="hero-img" src="../images/hero.jpg" alt="claudia zając na sesji zdjęciowej"><span class="sq side-sq"></span></div>
       <div>
@@ -578,7 +578,7 @@
 
   <!-- ============ e-booki ============ -->
   <section class="page" id="e-booki">
-    <div class="meta"><span class="num">(04)</span><span>e-booki</span><span>2027</span></div>
+    <div class="meta"><span class="num">(03)</span><span>e-booki</span><span>2027</span></div>
     <h2 class="big wide" style="margin-top:30px">e-booki</h2>
     <p class="lead">przewodnik po stylu w pdf: konkretne zasady, gotowe stylizacje i sprawdzone linki do zakupów. dla tych, którzy chcą zacząć ubierać się lepiej samodzielnie, w swoim tempie.</p>
 
@@ -658,7 +658,7 @@
 
   <!-- ============ content ============ -->
   <section class="page" id="content">
-    <div class="meta"><span class="num">(07)</span><span>content</span><span>2027</span></div>
+    <div class="meta"><span class="num">(06)</span><span>content</span><span>2027</span></div>
     <div class="split">
       <div>
         <h2 class="big wide">content</h2>
@@ -741,7 +741,7 @@
 
 <script>
   // tabs via hash
-  const pages = ['glowna','personal','voucher','e-booki','celebrity','photoshoots','content','kontakt'];
+  const pages = ['glowna','personal','e-booki','celebrity','photoshoots','content','voucher','kontakt'];
   if (location.hash === '#style-guide') history.replaceState(null, '', '#e-booki');
   function show(){
     const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'glowna';
