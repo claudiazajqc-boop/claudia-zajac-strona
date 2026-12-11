@@ -162,6 +162,15 @@
   .quotes blockquote{border:3px solid var(--ink);padding:26px}
   .quotes cite{display:block;margin-top:14px;font-style:italic;font-size:14px}
 
+  /* voucher */
+  .vouchers{display:grid;grid-template-columns:1.2fr 2fr;gap:40px;margin-top:56px;border-top:3px solid var(--ink);padding-top:40px;align-items:start}
+  .v-amounts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .v-amounts .node{display:flex;flex-direction:column}
+  .v-amounts .price{font-size:clamp(36px,4vw,52px);margin:10px 0 18px;color:var(--red)}
+  .v-amounts .btn{margin-top:auto}
+  .v-info{max-width:760px;margin-top:56px}
+  .v-info h4{font-stretch:125%;font-weight:800;font-size:18px;margin-bottom:10px}
+
   /* główna */
   #glowna{padding-top:22px}
   .home-intro{margin-top:100px}
@@ -218,6 +227,7 @@
     .addon{grid-column:auto;max-width:none;margin-top:20px}
     .side-sq{display:none}
     .offer{grid-template-columns:1fr}
+    .vouchers,.v-amounts{grid-template-columns:1fr;gap:24px}
     .product,.quotes{grid-template-columns:1fr;gap:28px}
     .home-intro,.home-block{margin-top:64px}
       .contact-form{padding:20px}
@@ -237,6 +247,7 @@
       <nav>
         <a href="#glowna" data-p="glowna">główna</a>
         <a href="#personal" data-p="personal">personal</a>
+        <a href="#voucher" data-p="voucher">voucher</a>
         <a href="#style-guide" data-p="style-guide">style guide</a>
         <a href="#celebrity" data-p="celebrity">celebrity</a>
         <a href="#photoshoots" data-p="photoshoots">photoshoots</a>
@@ -281,26 +292,32 @@
           <p>stylizacja dla kobiet i mężczyzn: konsultacja, przegląd szafy, zakupy stacjonarne i online, stylizacje na okazje i gotowe zestawy.</p>
           <span class="more">zobacz →</span>
         </a>
-        <a href="#style-guide" class="node">
+        <a href="#voucher" class="node">
           <span class="n num">(b)</span>
+          <h5>voucher</h5>
+          <p>bon podarunkowy na konsultację stylistyczną albo na wybraną kwotę: 499, 699, 1499 lub 2499 zł.</p>
+          <span class="more">zobacz →</span>
+        </a>
+        <a href="#style-guide" class="node">
+          <span class="n num">(c)</span>
           <h5>style guide</h5>
           <p>przewodnik po stylu w pdf z gotowymi stylizacjami i linkami do zakupów. teraz: effortless style guide dla mężczyzn.</p>
           <span class="more">zobacz →</span>
         </a>
         <a href="#celebrity" class="node">
-          <span class="n num">(c)</span>
+          <span class="n num">(d)</span>
           <h5>celebrity</h5>
           <p>stylizacja osób publicznych, influencerów i ludzi mediów na eventy, wywiady, premiery czy brand tripy.</p>
           <span class="more">zobacz →</span>
         </a>
         <a href="#photoshoots" class="node">
-          <span class="n num">(d)</span>
+          <span class="n num">(e)</span>
           <h5>photoshoots</h5>
           <p>stylizacja sesji zdjęciowych: edytoriale, kampanie, lookbooki i sesje wizerunkowe, od moodboardu po pracę na planie.</p>
           <span class="more">zobacz →</span>
         </a>
         <a href="#content" class="node">
-          <span class="n num">(e)</span>
+          <span class="n num">(f)</span>
           <h5>content</h5>
           <p>współprace z markami i tworzenie kontentu w social mediach dla marek fashion, beauty & lifestyle.</p>
           <span class="more">zobacz →</span>
@@ -488,9 +505,44 @@
     </div>
   </section>
 
+  <!-- ============ voucher ============ -->
+  <section class="page" id="voucher">
+    <div class="meta"><span class="num">(03)</span><span>voucher</span><span>2027</span></div>
+    <h2 class="big wide" style="margin-top:30px">voucher</h2>
+    <p class="lead">podaruj komuś bliskiemu styl, który do niego pasuje. wybierz voucher na konsultację stylistyczną albo na kwotę, którą obdarowana osoba wykorzysta na dowolną usługę personal.</p>
+
+    <div class="vouchers">
+      <div class="buy">
+        <span class="num" style="display:block">(01) voucher na konsultację</span>
+        <div class="price wide">699 zł</div>
+        <div class="facts">konsultacja stylistyczna 1,5 h · spotkanie online · style guide po spotkaniu</div>
+        <button class="btn" type="button" data-buy="voucher na konsultację stylistyczną" data-price="699 zł">kup voucher</button>
+        <p class="note">idealny prezent na start: obdarowana osoba sama wybiera termin konsultacji.</p>
+      </div>
+      <div>
+        <span class="num">(02) voucher kwotowy</span>
+        <div class="v-amounts" style="margin-top:16px">
+          <div class="node"><span class="n num">(a)</span><h5>voucher</h5><div class="price wide">499 zł</div><button class="btn dark" type="button" data-buy="voucher kwotowy" data-price="499 zł">kup voucher</button></div>
+          <div class="node"><span class="n num">(b)</span><h5>voucher</h5><div class="price wide">699 zł</div><button class="btn dark" type="button" data-buy="voucher kwotowy" data-price="699 zł">kup voucher</button></div>
+          <div class="node"><span class="n num">(c)</span><h5>voucher</h5><div class="price wide">1499 zł</div><button class="btn dark" type="button" data-buy="voucher kwotowy" data-price="1499 zł">kup voucher</button></div>
+          <div class="node"><span class="n num">(d)</span><h5>voucher</h5><div class="price wide">2499 zł</div><button class="btn dark" type="button" data-buy="voucher kwotowy" data-price="2499 zł">kup voucher</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="v-info">
+      <h4>jak to działa</h4>
+      <div class="list-num">
+        <div><span class="num">(01)</span><span>wybierasz voucher i płacisz online</span></div>
+        <div><span class="num">(02)</span><span>dostajesz voucher na e-mail, gotowy do wydrukowania albo przesłania dalej</span></div>
+        <div><span class="num">(03)</span><span>obdarowana osoba kontaktuje się ze mną i umawia termin</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ celebrity ============ -->
   <section class="page" id="celebrity">
-    <div class="meta"><span class="num">(04)</span><span>celebrity</span><span>2027</span></div>
+    <div class="meta"><span class="num">(05)</span><span>celebrity</span><span>2027</span></div>
     <div class="split">
       <div>
         <h2 class="big wide">celebrity<br>styling</h2>
@@ -511,7 +563,7 @@
 
   <!-- ============ photoshoots ============ -->
   <section class="page" id="photoshoots">
-    <div class="meta"><span class="num">(05)</span><span>photoshoots</span><span>2027</span></div>
+    <div class="meta"><span class="num">(06)</span><span>photoshoots</span><span>2027</span></div>
     <div class="split">
       <div class="hero side-hero"><img class="hero-img" src="../images/hero.jpg" alt="claudia zając na sesji zdjęciowej"><span class="sq side-sq"></span></div>
       <div>
@@ -532,7 +584,7 @@
 
   <!-- ============ style guide ============ -->
   <section class="page" id="style-guide">
-    <div class="meta"><span class="num">(03)</span><span>style guide</span><span>2027</span></div>
+    <div class="meta"><span class="num">(04)</span><span>style guide</span><span>2027</span></div>
     <h2 class="big wide" style="margin-top:30px">style<br>guide</h2>
     <p class="lead">przewodnik po stylu w pdf: konkretne zasady, gotowe stylizacje i sprawdzone linki do zakupów. dla tych, którzy chcą zacząć ubierać się lepiej samodzielnie, w swoim tempie.</p>
 
@@ -612,7 +664,7 @@
 
   <!-- ============ content ============ -->
   <section class="page" id="content">
-    <div class="meta"><span class="num">(06)</span><span>content</span><span>2027</span></div>
+    <div class="meta"><span class="num">(07)</span><span>content</span><span>2027</span></div>
     <div class="split">
       <div>
         <h2 class="big wide">content</h2>
@@ -633,7 +685,7 @@
 
   <!-- ============ kontakt ============ -->
   <section class="page" id="kontakt">
-    <div class="meta"><span class="num">(07)</span><span>kontakt</span><span>2027</span></div>
+    <div class="meta"><span class="num">(08)</span><span>kontakt</span><span>2027</span></div>
     <div class="split">
       <div>
         <h2 class="big wide">kontakt</h2>
@@ -677,7 +729,7 @@
     <button class="x" type="button" aria-label="zamknij" data-close>×</button>
     <form id="buy-form" novalidate>
       <h3 class="wide" id="m-title">zakup</h3>
-      <div class="sum"><span id="m-item">konsultacja</span><strong>699 zł</strong></div>
+      <div class="sum"><span id="m-item">konsultacja</span><strong id="m-price">699 zł</strong></div>
       <div class="field"><label for="f-name">imię i nazwisko <em>*</em></label><input id="f-name" name="name" autocomplete="name" required><div class="err">podaj imię i nazwisko</div></div>
       <div class="field"><label for="f-mail">e-mail <em>*</em></label><input id="f-mail" name="email" type="email" autocomplete="email" required><div class="err">podaj poprawny adres e-mail</div></div>
       <div class="field"><label for="f-city">miasto <em>*</em></label><input id="f-city" name="city" list="cities" autocomplete="address-level2" required><div class="err">miasto jest obowiązkowe</div>
@@ -695,7 +747,7 @@
 
 <script>
   // tabs via hash
-  const pages = ['glowna','personal','style-guide','celebrity','photoshoots','content','kontakt'];
+  const pages = ['glowna','personal','voucher','style-guide','celebrity','photoshoots','content','kontakt'];
   function show(){
     const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'glowna';
     document.querySelectorAll('section.page').forEach(s => s.classList.toggle('on', s.id === id));
@@ -718,6 +770,7 @@
   const modal = document.getElementById('modal'), form = document.getElementById('buy-form'), done = document.getElementById('done');
   document.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => {
     document.getElementById('m-item').textContent = b.dataset.buy;
+    document.getElementById('m-price').textContent = b.dataset.price || '699 zł';
     form.hidden = false; done.classList.remove('on'); form.reset();
     form.querySelectorAll('.field').forEach(f => f.classList.remove('bad'));
     modal.classList.add('on');
