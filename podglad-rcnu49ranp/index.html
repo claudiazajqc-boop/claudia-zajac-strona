@@ -48,6 +48,7 @@
   .hero-img{display:block;width:clamp(220px,30vw,400px);height:86%;object-fit:cover;object-position:center 30%;border:3px solid var(--ink);filter:grayscale(1);box-shadow:20px 20px 0 rgba(0,0,0,.12)}
   .hero-sub{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:clamp(16px,2vw,24px)}
   .side-sq{position:absolute;right:-32px;bottom:26px}
+  .hero-title{position:absolute;top:30px;left:34px;margin:0;color:var(--cream);font-size:clamp(22px,2.6vw,38px);line-height:1.02}
   .split .side-hero{margin-top:0}
 
   /* sections */
@@ -226,6 +227,9 @@
     .addon-link{display:none}
     .addon{grid-column:auto;max-width:none;margin-top:20px}
     .side-sq{display:none}
+    #glowna .hero{flex-direction:column;align-items:flex-start;height:auto;padding:22px 20px 26px;gap:20px}
+    #glowna .hero .hero-img{width:100%;height:clamp(300px,90vw,420px)}
+    .hero-title{position:static;font-size:30px}
     .offer{grid-template-columns:1fr}
     .vouchers,.v-amounts{grid-template-columns:1fr;gap:24px}
     .product,.quotes{grid-template-columns:1fr;gap:28px}
@@ -263,10 +267,11 @@
   <!-- ============ główna ============ -->
   <section class="page" id="glowna">
     <div class="hero">
+      <p class="hero-title wide">personal &amp;<br>fashion stylist</p>
       <img class="hero-img" src="../images/hero.jpg" alt="claudia zając podczas sesji zdjęciowej">
       <span class="sq side-sq"></span>
     </div>
-    <div class="hero-sub"><span>personal & fashion stylist</span><span class="num">kraków · paryż · warszawa</span></div>
+    <div class="hero-sub" style="justify-content:flex-end"><span class="num">kraków · paryż · warszawa</span></div>
 
     <div class="split home-intro">
       <div>
