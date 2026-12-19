@@ -192,11 +192,18 @@
   .v-single{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px;border-top:3px solid var(--ink);padding-top:40px;align-items:start}
   .v-single .v-info{margin-top:0}
 
+  /* warsztaty */
+  .ws-opt{border-top:1px solid rgba(253,249,243,.45);padding-top:18px;margin-top:18px}
+  .ws-opt:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .ws-opt .price{margin:4px 0 2px}
+  .ws-opt .eur{font-size:15px;opacity:.85;margin-bottom:14px}
+  .ws-free{margin-top:28px;max-width:760px;border-left:6px solid var(--red);padding:6px 0 6px 20px;font-size:18px}
+
   /* główna */
   #glowna{padding-top:22px}
   .home-intro{margin-top:100px}
   .home-block{margin-top:110px}
-  .offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:40px}
+  .offer{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
   .offer .node{text-decoration:none;display:flex;flex-direction:column;transition:background .2s,color .2s}
   .offer .node p{flex:1}
   .offer .more{margin-top:18px;font-stretch:125%;font-weight:800;font-size:15px}
@@ -271,6 +278,7 @@
       <nav>
         <a href="#glowna" data-p="glowna">home</a>
         <a href="#personal" data-p="personal">personal</a>
+        <a href="#warsztaty" data-p="warsztaty">warsztaty</a>
         <a href="#e-booki" data-p="e-booki">e-booki</a>
         <a href="#celebrity" data-p="celebrity">celebrity</a>
         <a href="#photoshoots" data-p="photoshoots">photoshoots</a>
@@ -316,26 +324,32 @@
           <p>stylizacja dla kobiet i mężczyzn: konsultacja, przegląd szafy, zakupy stacjonarne i online, stylizacje na okazje i gotowe zestawy.</p>
           <span class="more">zobacz →</span>
         </a>
-        <a href="#e-booki" class="node">
+        <a href="#warsztaty" class="node">
           <span class="n num">(b)</span>
+          <h5>warsztaty stylu</h5>
+          <p>warsztaty w moim paryskim mieszkaniu: french girl (1 lub 3 dni) i cool parisian chic (2 dni). bez wcześniejszej konsultacji.</p>
+          <span class="more">zobacz →</span>
+        </a>
+        <a href="#e-booki" class="node">
+          <span class="n num">(c)</span>
           <h5>e-booki</h5>
           <p>przewodnik po stylu w pdf z gotowymi stylizacjami i linkami do zakupów. teraz: effortless style guide dla mężczyzn.</p>
           <span class="more">zobacz →</span>
         </a>
         <a href="#celebrity" class="node">
-          <span class="n num">(c)</span>
+          <span class="n num">(d)</span>
           <h5>celebrity</h5>
           <p>stylizacja osób publicznych, influencerów i ludzi mediów na eventy, wywiady, premiery czy brand tripy.</p>
           <span class="more">zobacz →</span>
         </a>
         <a href="#photoshoots" class="node">
-          <span class="n num">(d)</span>
+          <span class="n num">(e)</span>
           <h5>photoshoots</h5>
           <p>stylizacja sesji zdjęciowych: edytoriale, kampanie, lookbooki i sesje wizerunkowe, od moodboardu po pracę na planie.</p>
           <span class="more">zobacz →</span>
         </a>
         <a href="#collab" class="node">
-          <span class="n num">(e)</span>
+          <span class="n num">(f)</span>
           <h5>collab</h5>
           <p>współprace z markami i tworzenie kontentu w social mediach dla marek fashion, beauty & lifestyle.</p>
           <span class="more">zobacz →</span>
@@ -528,9 +542,81 @@
     </div>
   </section>
 
+  <!-- ============ warsztaty ============ -->
+  <section class="page" id="warsztaty">
+    <div class="meta"><span class="num">(03)</span><span>warsztaty</span><span>2027</span></div>
+    <h2 class="big wide" style="margin-top:30px">warsztaty stylu<br>w paryżu</h2>
+    <p class="lead">poczuj paryski styl od środka. zapraszam cię do mojego mieszkania w paryżu na warsztaty w małym gronie: uczymy się stylu tam, gdzie sama go szlifowałam przez ostatnie lata.</p>
+    <div class="ws-free">te warsztaty kupujesz bezpośrednio, bez wcześniejszej konsultacji.</div>
+
+    <div class="sub-body">
+      <div>
+        <span class="tag">(01) warsztat</span>
+        <h3 class="mid wide">french girl</h3>
+        <div style="margin-top:20px">
+          <p>styl, który wygląda, jakby nie wymagał żadnego wysiłku. pokażę ci, na czym naprawdę polega francuska swoboda: proste ubrania, dobre proporcje i kilka detali, które robią całą różnicę.</p>
+          <p>wybierasz wersję jednodniową albo trzydniową, w której mamy więcej czasu na każdy temat i na ćwiczenie na twoich ubraniach.</p>
+        </div>
+        <h4>jak to wygląda</h4>
+        <ul>
+          <li>spotykamy się w moim mieszkaniu w paryżu</li>
+          <li>1 dzień (6 h) albo 3 dni (po 4 h dziennie)</li>
+          <li>nie potrzebujesz wcześniejszej konsultacji</li>
+        </ul>
+      </div>
+      <aside>
+        <div class="buy">
+          <span class="num" style="display:block;margin-bottom:18px">(01) french girl</span>
+          <div class="ws-opt">
+            <div class="facts" style="margin-bottom:0">1 dzień · 6 h</div>
+            <div class="price wide">2499 zł</div>
+            <div class="eur">499 €</div>
+            <button class="btn" type="button" data-buy="french girl · 1 dzień" data-price="2499 zł">kup warsztat</button>
+          </div>
+          <div class="ws-opt">
+            <div class="facts" style="margin-bottom:0">3 dni · po 4 h</div>
+            <div class="price wide">4499 zł</div>
+            <div class="eur">999 €</div>
+            <button class="btn" type="button" data-buy="french girl · 3 dni" data-price="4499 zł">kup warsztat</button>
+          </div>
+          <p class="note">warsztaty odbywają się w moim mieszkaniu w paryżu. dojazd i nocleg we własnym zakresie.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="sub-body">
+      <div>
+        <span class="tag">(02) warsztat</span>
+        <h3 class="mid wide">cool parisian chic</h3>
+        <div style="margin-top:20px">
+          <p>paryski szyk w nowoczesnym, bardziej wyrazistym wydaniu. pokażę ci, jak łączyć klasykę z charakterem, żeby wyglądać elegancko, ale nigdy sztywno.</p>
+          <p>dwa dni warsztatów, po których wiesz, jak przenieść ten styl do swojej szafy i codzienności.</p>
+        </div>
+        <h4>jak to wygląda</h4>
+        <ul>
+          <li>spotykamy się w moim mieszkaniu w paryżu</li>
+          <li>2 dni, po 4 h dziennie</li>
+          <li>nie potrzebujesz wcześniejszej konsultacji</li>
+        </ul>
+      </div>
+      <aside>
+        <div class="buy">
+          <span class="num" style="display:block;margin-bottom:18px">(02) cool parisian chic</span>
+          <div class="ws-opt">
+            <div class="facts" style="margin-bottom:0">2 dni · po 4 h</div>
+            <div class="price wide">3599 zł</div>
+            <div class="eur">799 €</div>
+            <button class="btn" type="button" data-buy="cool parisian chic · 2 dni" data-price="3599 zł">kup warsztat</button>
+          </div>
+          <p class="note">warsztaty odbywają się w moim mieszkaniu w paryżu. dojazd i nocleg we własnym zakresie.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <!-- ============ voucher ============ -->
   <section class="page" id="voucher">
-    <div class="meta"><span class="num">(07)</span><span>voucher</span><span>2027</span></div>
+    <div class="meta"><span class="num">(08)</span><span>voucher</span><span>2027</span></div>
     <h2 class="big wide" style="margin-top:30px">voucher</h2>
     <p class="lead">podaruj komuś bliskiemu styl, który do niego pasuje: voucher na konsultację, pierwszy krok do szafy, w której wszystko do siebie pasuje.</p>
 
@@ -707,7 +793,7 @@
 
   <!-- ============ celebrity ============ -->
   <section class="page" id="celebrity">
-    <div class="meta"><span class="num">(04)</span><span>celebrity</span><span>2027</span></div>
+    <div class="meta"><span class="num">(05)</span><span>celebrity</span><span>2027</span></div>
     <div class="split">
       <div>
         <h2 class="big wide">celebrity<br>styling</h2>
@@ -728,7 +814,7 @@
 
   <!-- ============ photoshoots ============ -->
   <section class="page" id="photoshoots">
-    <div class="meta"><span class="num">(05)</span><span>photoshoots</span><span>2027</span></div>
+    <div class="meta"><span class="num">(06)</span><span>photoshoots</span><span>2027</span></div>
     <div class="split">
       <div class="hero side-hero"><img class="hero-img" src="../images/hero.jpg" alt="claudia zając na sesji zdjęciowej"><span class="sq side-sq"></span></div>
       <div>
@@ -749,7 +835,7 @@
 
   <!-- ============ e-booki ============ -->
   <section class="page" id="e-booki">
-    <div class="meta"><span class="num">(03)</span><span>e-booki</span><span>2027</span></div>
+    <div class="meta"><span class="num">(04)</span><span>e-booki</span><span>2027</span></div>
     <h2 class="big wide" style="margin-top:30px">e-booki</h2>
     <p class="lead">przewodnik po stylu w pdf: konkretne zasady, gotowe stylizacje i sprawdzone linki do zakupów. dla tych, którzy chcą zacząć ubierać się lepiej samodzielnie, w swoim tempie.</p>
 
@@ -844,7 +930,7 @@
 
   <!-- ============ współpraca/collab ============ -->
   <section class="page" id="collab">
-    <div class="meta"><span class="num">(06)</span><span>collab</span><span>2027</span></div>
+    <div class="meta"><span class="num">(07)</span><span>collab</span><span>2027</span></div>
     <div class="split">
       <div>
         <h2 class="big wide">collab</h2>
@@ -865,7 +951,7 @@
 
   <!-- ============ kontakt ============ -->
   <section class="page" id="kontakt">
-    <div class="meta"><span class="num">(08)</span><span>kontakt</span><span>2027</span></div>
+    <div class="meta"><span class="num">(09)</span><span>kontakt</span><span>2027</span></div>
     <div class="split">
       <div>
         <h2 class="big wide">kontakt</h2>
@@ -884,6 +970,7 @@
           <select id="c-topic" name="topic">
             <option>ogólne pytanie</option>
             <option>personal</option>
+            <option>warsztaty</option>
             <option>celebrity</option>
             <option>photoshoots</option>
           </select></div>
@@ -928,7 +1015,7 @@
 
 <script>
   // tabs via hash
-  const pages = ['glowna','personal','e-booki','celebrity','photoshoots','collab','voucher','kontakt','przeglad-szafy','zakupy','stylizowanie-okazjonalne','zestawy'];
+  const pages = ['glowna','personal','warsztaty','e-booki','celebrity','photoshoots','collab','voucher','kontakt','przeglad-szafy','zakupy','stylizowanie-okazjonalne','zestawy'];
   const old = {'#style-guide':'#e-booki','#content':'#collab'};
   if (old[location.hash]) history.replaceState(null, '', old[location.hash]);
   function show(){
