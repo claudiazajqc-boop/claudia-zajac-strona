@@ -100,6 +100,29 @@
   .k-buy{font-size:clamp(26px,3vw,36px)}
   @media (max-width:900px){.p-block{margin-top:72px}.p-in{margin-left:0}.solution{margin-left:0;padding:40px 22px}}
 
+  /* karty odkrywane po kolei */
+  .quiz{max-width:900px;margin-top:56px}
+  .quiz-q{font-size:clamp(22px,2.8vw,34px);line-height:1.1}
+  .quiz-opts{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:24px}
+  .quiz-opts button{grid-column:span 2;font-family:inherit;text-transform:inherit;cursor:pointer;background:transparent;color:var(--ink);border:3px solid var(--ink);border-radius:0;padding:20px 18px;font-size:18px;line-height:1.2;font-stretch:125%;font-weight:800;transition:background .2s,color .2s,border-color .2s}
+  .quiz-opts button.long{grid-column:span 3}
+  .quiz-opts button.on{background:var(--red);border-color:var(--red);color:var(--cream)}
+  @media (hover:hover){.quiz-opts button:not(.on):hover{background:var(--soft)}}
+  .p-text + .quiz-q{margin-top:40px}
+  .picks{display:grid;gap:12px;max-width:900px;margin-top:24px}
+  .picks button{display:grid;grid-template-columns:58px 1fr;width:100%;text-align:left;font:inherit;text-transform:inherit;color:var(--ink);background:transparent;border:3px solid var(--ink);border-radius:0;padding:16px 18px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .picks button.on{background:var(--red);border-color:var(--red);color:var(--cream)}
+  @media (hover:hover){.picks button:not(.on):hover{background:var(--soft)}}
+  .picks button:focus-visible,.quiz-opts button:focus-visible,.next-card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .next-card{margin-top:56px}
+  .next-card[hidden]{display:none}
+  [data-step]{scroll-margin-top:24px}
+  [data-step] :is(h2,h3):focus{outline:0}
+  .reveal > *{animation:reveal .6s ease-out}
+  @keyframes reveal{from{opacity:0;transform:translateY(28px)}}
+  @media (prefers-reduced-motion:reduce){.reveal > *{animation:none}}
+  @media (max-width:900px){.quiz-opts button.long{grid-column:1/-1}}
+
   /* consultation */
   .consult{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;border-top:3px solid var(--ink);padding-top:40px}
   .tag{display:inline-block;background:var(--ink);color:var(--cream);font-size:13px;padding:4px 10px;margin-bottom:18px}
@@ -412,29 +435,41 @@
         <div><span class="num">(05)</span><span>wiesz, że dbanie o swój styl jest tak samo ważne jak dbanie o świeże i zadbane włosy, makijaż czy zarost</span></div>
         <div><span class="num">(06)</span><span>rozumiesz, że nie wystarczy kupić fajnej rzeczy – trzeba jeszcze potrafić ją wystylizować, czyli połączyć z innymi ubraniami i dobrać dodatki odpowiednie do pogody, okazji czy pory dnia, i chcesz się tego nauczyć</span></div>
       </div>
-    </div>
-
-    <div class="p-block">
-      <div class="steps-head"><h3 class="mid wide">sprawdź, czy mogę ci pomóc:</h3><span class="num">(02)</span></div>
-      <p class="p-text">jeśli któryś z tych punktów dotyczy ciebie – pomogę:</p>
-      <div class="list-num p-list">
-        <div><span class="num">(01)</span><span>masz sporo fajnych ubrań, ale jak przychodzi do stworzenia outfitu, to nic do siebie nie pasuje</span></div>
-        <div><span class="num">(02)</span><span>masz pełną szafę, a i tak nie masz co na siebie włożyć</span></div>
-        <div><span class="num">(03)</span><span>wchodzisz w nowy życiowy rozdział, a stare ubrania już do nowej roli nie pasują: nowa praca, awans, własna firma, rodzicielstwo, przeprowadzka, rozstanie, nowy związek, nowa sylwetka</span></div>
-        <div><span class="num">(04)</span><span>podoba ci się jakiś konkretny styl, ale twój własny jest zupełnie inny</span></div>
-        <div><span class="num">(05)</span><span>chcesz lepiej się ubierać, ale nie wiesz, od czego zacząć i czy cokolwiek jest do zmiany</span></div>
-        <div><span class="num">(06)</span><span>za każdym razem na zakupach wybierasz podobne ubrania, których nie potrafisz wprowadzić do swojego życia i stylu, i masz już dość wydawania pieniędzy w ciemno</span></div>
+      <div class="quiz" role="group" aria-labelledby="quiz-q">
+        <h4 class="quiz-q wide" id="quiz-q">ile z tych punktów rezonuje z tobą?</h4>
+        <div class="quiz-opts">
+          <button type="button" aria-pressed="false">1</button>
+          <button type="button" aria-pressed="false">2</button>
+          <button type="button" aria-pressed="false">3</button>
+          <button type="button" aria-pressed="false" class="long">więcej niż 3</button>
+          <button type="button" aria-pressed="false" class="long">żadne z powyższych, ale i tak chcę spróbować</button>
+        </div>
       </div>
     </div>
 
-    <div class="p-block">
+    <div class="p-block" data-step="2">
+      <div class="steps-head"><h3 class="mid wide">sprawdź, czy mogę ci pomóc:</h3><span class="num">(02)</span></div>
+      <p class="p-text">jeśli któryś z tych punktów dotyczy ciebie – pomogę:</p>
+      <h4 class="quiz-q wide" id="pick-q">wybierz swój główny problem:</h4>
+      <div class="picks" role="group" aria-labelledby="pick-q">
+        <button type="button" aria-pressed="false"><span class="num">(01)</span><span>masz sporo fajnych ubrań, ale jak przychodzi do stworzenia outfitu, to nic do siebie nie pasuje</span></button>
+        <button type="button" aria-pressed="false"><span class="num">(02)</span><span>masz pełną szafę, a i tak nie masz co na siebie włożyć</span></button>
+        <button type="button" aria-pressed="false"><span class="num">(03)</span><span>wchodzisz w nowy życiowy rozdział, a stare ubrania już do nowej roli nie pasują: nowa praca, awans, własna firma, rodzicielstwo, przeprowadzka, rozstanie, nowy związek, nowa sylwetka</span></button>
+        <button type="button" aria-pressed="false"><span class="num">(04)</span><span>podoba ci się jakiś konkretny styl, ale twój własny jest zupełnie inny</span></button>
+        <button type="button" aria-pressed="false"><span class="num">(05)</span><span>chcesz lepiej się ubierać, ale nie wiesz, od czego zacząć i czy cokolwiek jest do zmiany</span></button>
+        <button type="button" aria-pressed="false"><span class="num">(06)</span><span>za każdym razem na zakupach wybierasz podobne ubrania, których nie potrafisz wprowadzić do swojego życia i stylu, i masz już dość wydawania pieniędzy w ciemno</span></button>
+        <button type="button" aria-pressed="false"><span class="num">(07)</span><span>inne</span></button>
+      </div>
+    </div>
+
+    <div class="p-block" data-step="3">
       <h3 class="mid wide">jeśli to brzmi znajomo...</h3>
       <p class="p-text p-in">to mam dla ciebie jedno</p>
       <a class="solution wide" href="#kierunek-styl">rozwiązanie. <span aria-hidden="true">↓</span></a>
     </div>
 
     <!-- konsultacja „kierunek: styl” -->
-    <div class="p-block" id="kierunek-styl">
+    <div class="p-block" id="kierunek-styl" data-step="4">
       <div class="steps-head"><h2 class="k-title wide">kierunek: styl</h2><span class="num">(03)</span></div>
       <p class="k-sub">konsultacja online · 90 minut</p>
       <div class="k-text">
@@ -480,10 +515,11 @@
           </div>
         </aside>
       </div>
+      <button class="btn dark next-card" type="button" id="next-card">zobacz kolejne kroki <span aria-hidden="true">↓</span></button>
     </div>
 
     <!-- kolejne kroki -->
-    <div class="steps" id="steps">
+    <div class="steps" id="steps" data-step="5">
       <div class="steps-head">
         <h3 class="mid wide">kolejne kroki</h3>
         <span class="num">(04)</span>
@@ -1085,7 +1121,36 @@
   const old = {'#style-guide':'#e-booki','#content':'#collab'};
   if (old[location.hash]) history.replaceState(null, '', old[location.hash]);
   const spots = {'kierunek-styl':'personal'}; // miejsca wewnątrz zakładki
+  // personalne: karty odkrywają się po kolei (po odświeżeniu strony od początku)
+  const cards = document.querySelectorAll('#personal [data-step]'), nextCard = document.getElementById('next-card');
+  let step = 1;
+  cards.forEach(c => c.hidden = true);
+  function reveal(n){
+    if (n <= step) return;
+    cards.forEach(c => { if (c.hidden && c.dataset.step <= n) { c.hidden = false; c.classList.add('reveal'); } });
+    step = n;
+    nextCard.hidden = step >= 5;
+  }
+  function goToCard(n){
+    reveal(n);
+    const c = document.querySelector('#personal [data-step="' + n + '"]'), t = c.querySelector('h2,h3');
+    t.tabIndex = -1; t.focus({preventScroll:true});
+    c.scrollIntoView();
+  }
+  // jedna odpowiedź w grupie; po wyborze odkrywa się następna karta
+  function choice(sel, n){
+    const all = document.querySelectorAll(sel);
+    all.forEach(b => b.addEventListener('click', () => {
+      all.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      goToCard(n);
+    }));
+  }
+  choice('.quiz-opts button', 2);
+  choice('.picks button', 3);
+  nextCard.addEventListener('click', () => goToCard(5));
+
   function show(){
+    if (location.hash === '#kierunek-styl') reveal(4); // linki do konsultacji zawsze działają
     const h = spots[location.hash.slice(1)] || location.hash.slice(1), id = pages.includes(h) ? h : 'glowna';
     document.querySelectorAll('section.page').forEach(s => s.classList.toggle('on', s.id === id));
     const navId = document.getElementById(id).dataset.parent || id;
