@@ -82,8 +82,23 @@
   .choose button.on{background:var(--red);border-color:var(--red);color:var(--cream)}
   .hint{margin-top:18px;font-size:15px;color:var(--muted);font-style:italic}
 
-  .gender-panel{display:none;margin-top:80px}
-  .gender-panel.on{display:block}
+  /* personal */
+  .band{margin-top:56px;background:var(--red);color:var(--cream);padding:34px 30px;display:flex;justify-content:space-between;align-items:center;gap:14px 32px;flex-wrap:wrap}
+  .band strong{font-size:clamp(20px,2.4vw,28px)}
+  .p-block{margin-top:100px}
+  .p-text{max-width:900px;margin-top:20px;font-size:18px}
+  .p-list{max-width:900px}
+  .p-in{margin-left:60px}
+  .solution{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:20px 0 0 120px;background:var(--red);color:var(--cream);padding:64px 48px;font-size:clamp(34px,7.4vw,96px);text-decoration:none;transition:background .2s}
+  .solution:hover{background:var(--red-dark)}
+  .solution span{font-size:.5em}
+  #kierunek-styl{scroll-margin-top:24px}
+  .k-title{font-size:clamp(38px,7.4vw,96px)}
+  .k-sub{font-size:clamp(20px,2.8vw,34px);line-height:1.2;margin-top:10px}
+  .k-text{max-width:900px;margin:36px 0 56px}
+  .k-text p+p{margin-top:16px}
+  .k-buy{font-size:clamp(26px,3vw,36px)}
+  @media (max-width:900px){.p-block{margin-top:72px}.p-in{margin-left:0}.solution{margin-left:0;padding:40px 22px}}
 
   /* consultation */
   .consult{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;border-top:3px solid var(--ink);padding-top:40px}
@@ -387,32 +402,64 @@
   <section class="page" id="personal">
     <div class="meta"><span class="num">(02)</span><span>personal</span><span>2027</span></div>
     <h2 class="big wide" style="margin-top:30px">personal<br>styling</h2>
-    <p class="lead">styl, który pasuje do tego, kim jesteś i kim chcesz być.</p>
+    <div class="band"><p>paryski luz i nonszalancja w nowoczesnym wydaniu.</p><strong>dla kobiet i mężczyzn.</strong></div>
 
-    <div class="choose" role="tablist">
-      <button type="button" data-g="k" role="tab">kobieta <small>(01)</small></button>
-      <button type="button" data-g="m" role="tab">mężczyzna <small>(02)</small></button>
+    <div class="p-block">
+      <div class="steps-head"><h3 class="mid wide">test kompatybilności</h3><span class="num">(01)</span></div>
+      <p class="p-text">nie mam zamiaru przebierać cię za swoją kopię, ale reprezentuję konkretną filozofię stylu, który nie jest dla każdego, i w jego duchu pracuję z klientkami i klientami indywidualnymi.</p>
+      <p class="p-text"><strong><em>współpraca między nami będzie najbardziej owocna, jeśli ty również:</em></strong></p>
+      <div class="list-num p-list">
+        <div><span class="num">(01)</span><span>chcesz, żeby twoje stylizacje odzwierciedlały twoją osobowość, a nie tylko zasobność portfela</span></div>
+        <div><span class="num">(02)</span><span>nie musisz ślepo powielać trendów, żeby czuć się fajnie w swoich ubraniach</span></div>
+        <div><span class="num">(03)</span><span>nie używasz ubrań tylko/głównie do „poprawiania mankamentów sylwetki”</span></div>
+        <div><span class="num">(04)</span><span>wolisz mieć mniej ubrań, ale lepszej jakości, niż wiele tanich i słabych jakościowo ubrań</span></div>
+        <div><span class="num">(05)</span><span>wiesz, że dbanie o swój styl jest tak samo ważne jak dbanie o świeże i zadbane włosy, makijaż czy zarost</span></div>
+        <div><span class="num">(06)</span><span>rozumiesz, że nie wystarczy kupić fajnej rzeczy – trzeba jeszcze potrafić ją wystylizować, czyli połączyć z innymi ubraniami i dobrać dodatki odpowiednie do pogody, okazji czy pory dnia, i chcesz się tego nauczyć</span></div>
+      </div>
     </div>
-    <p class="hint" id="hint">wybierz, który styl jest ci bliższy.</p>
 
-    <!-- kobieta -->
-    <div class="gender-panel" id="g-k">
+    <div class="p-block">
+      <div class="steps-head"><h3 class="mid wide">sprawdź, czy mogę ci pomóc:</h3><span class="num">(02)</span></div>
+      <p class="p-text">jeśli któryś z tych punktów dotyczy ciebie – pomogę:</p>
+      <div class="list-num p-list">
+        <div><span class="num">(01)</span><span>masz sporo fajnych ubrań, ale jak przychodzi do stworzenia outfitu, to nic do siebie nie pasuje</span></div>
+        <div><span class="num">(02)</span><span>masz pełną szafę, a i tak nie masz co na siebie włożyć</span></div>
+        <div><span class="num">(03)</span><span>wchodzisz w nowy życiowy rozdział, a stare ubrania już do nowej roli nie pasują: nowa praca, awans, własna firma, rodzicielstwo, przeprowadzka, rozstanie, nowy związek, nowa sylwetka</span></div>
+        <div><span class="num">(04)</span><span>podoba ci się jakiś konkretny styl, ale twój własny jest zupełnie inny</span></div>
+        <div><span class="num">(05)</span><span>chcesz lepiej się ubierać, ale nie wiesz, od czego zacząć i czy cokolwiek jest do zmiany</span></div>
+        <div><span class="num">(06)</span><span>za każdym razem na zakupach wybierasz podobne ubrania, których nie potrafisz wprowadzić do swojego życia i stylu, i masz już dość wydawania pieniędzy w ciemno</span></div>
+      </div>
+    </div>
+
+    <div class="p-block">
+      <h3 class="mid wide">jeśli to brzmi znajomo...</h3>
+      <p class="p-text p-in">to mam dla ciebie jedno</p>
+      <a class="solution wide" href="#kierunek-styl">rozwiązanie. <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <!-- konsultacja „kierunek: styl” -->
+    <div class="p-block" id="kierunek-styl">
+      <div class="steps-head"><h2 class="k-title wide">kierunek: styl</h2><span class="num">(03)</span></div>
+      <p class="k-sub">konsultacja online · 90 minut</p>
+      <div class="k-text">
+        <p>kierunek: styl to półtoragodzinna konsultacja na video rozmowie. konsultacja wstępna, a zarazem totalna. pierwsza i jedyna, której potrzebujesz.</p>
+        <p>nieważne, czy potrzebujesz kilku tipów i porad, żeby rozwiązać swoje stylowe zagwozdki, czy potrzebujesz tylko zakupów, bo po zmianie sylwetki nie masz nic w szafie, czy potrzebujesz kompletnej metamorfozy swojego stylu razem z przeglądem szafy, zakupami stacjonarnymi i stylizacjami na konkretne okazje, musimy spotkać się twarzą w twarz – co prawda online, ale jednak – i się poznać.</p>
+        <p>a raczej ja muszę poznać ciebie, twój styl (również życia) i twoje modowe potrzeby.</p>
+        <p>podczas naszej rozmowy przeprowadzam z tobą szczegółowy wywiad, na podstawie którego dopasowuję do ciebie indywidualną ścieżkę współpracy. analizuję twoje role życiowe, twoje upodobania estetyczne, twoje modowe potrzeby do spełnienia i ewentualne błędy przeszkadzające ci w osiągnięciu najlepszego możliwego osobistego stylu. wszystko w duchu paryskiego luzu, nonszalancji, ale i klasyki.</p>
+        <p>po konsultacji przygotowuję dla ciebie twój <span class="pg">personal guide</span> z analizą dotychczasowego stylu i propozycją pójścia naprzód.</p>
+        <p>jeśli twoje wątpliwości zostaną rozwiane już na tym etapie – super! być może potrzebujesz po prostu wiatru w żagle i lekkiego nadania kierunku. ale jeśli okaże się podczas wywiadu, że szafa pęka w szwach, zakupy są robione co miesiąc, a i tak nie ma w czym chodzić, to zaproponuję ci kilka kroków takich jak: przegląd szafy, zakupy stacjonarne lub online i stworzenie księgi z propozycjami stylizacji z twoich ubrań.</p>
+        <p>po konsultacji będziesz mieć u mnie założony profil klienta i każdą kolejną usługę umówisz ze mną bezpośrednio, bez dodatkowych konsultacji.</p>
+        <p>wybierz termin i zaczynamy pracę nad twoim stylem.</p>
+      </div>
       <div class="consult">
         <div>
-          <span class="tag">bestseller · zacznij tutaj</span>
-          <h3 class="mid wide">konsultacja</h3>
-          <div style="margin-top:28px">
-            <p>półtoragodzinna konsultacja na google meet to pierwszy krok naszej współpracy. zanim cokolwiek ci zaproponuję, chcę cię poznać: jakie role łączysz na co dzień, co się teraz w twoim życiu zmienia i jak chcesz się w tym wszystkim czuć. może wracasz do pracy po urlopie macierzyńskim, wchodzisz w nową rolę zawodową, zaczynasz coś swojego albo po prostu czujesz, że to, co masz w szafie, przestało do ciebie pasować.</p>
-            <p>nie zaczynam od zakupów, bo nowe ubrania rzadko pomagają, dopóki nie wiemy, czego naprawdę potrzebujesz. najpierw rozmawiamy, a potem razem wyznaczamy twoją drogę: czasem wystarczy ta jedna rozmowa, czasem zaczynamy od przeglądu szafy, a czasem od przemyślanych zakupów.</p>
-            <p>po konsultacji znamy się już, więc na każdą kolejną usługę umawiasz się ze mną bezpośrednio, bez następnej konsultacji. wybierz termin i zaczynamy.</p>
-          </div>
-          <h4>co zyskujesz</h4>
+          <h4 style="margin-top:0">co zyskujesz</h4>
           <ul>
             <li>jasność, gdzie jesteś stylowo i dokąd zmierzasz</li>
-            <li>wizerunek, który wspiera cię w tym, co dzieje się teraz w twoim życiu</li>
-            <li>porady dopasowane do twojej sylwetki, ról i stylu</li>
-            <li><span class="pg">personal guide</span> z analizą twojej sytuacji</li>
-            <li>indywidualny plan działania</li>
+            <li>profesjonalne wsparcie stylistki w decyzjach wizerunkowych</li>
+            <li>porady dopasowane do twoich ról życiowych, stylu i potrzeb społecznych i sylwetkowych</li>
+            <li><span class="pg">personal guide</span> z analizą twojego stylu</li>
+            <li>indywidualny plan działania dostosowany do twojej obecnej sytuacji</li>
             <li>bezpośrednią rezerwację kolejnych usług, bez dodatkowej konsultacji</li>
             <li>10% zniżki na pierwszy przegląd szafy lub pierwsze zakupy</li>
           </ul>
@@ -422,70 +469,28 @@
             <li>odnaleźć się w nowej roli: macierzyństwo, awans, własna firma, nowy rozdział</li>
             <li>poczuć się znowu sobą we własnych ubraniach</li>
             <li>odnaleźć swój styl i świadomie budować wizerunek</li>
-            <li>przejrzeć swoją szafę</li>
+            <li>zrobić porządek w swojej szafie</li>
             <li>dobrze czuć się w zmieniającej się sylwetce</li>
           </ul>
         </div>
         <aside>
-          <div class="buy">
-            <span class="num">(01) konsultacja · kobieta</span>
-            <div class="price wide">699 zł</div>
-            <div class="facts">1,5 h · spotkanie online · <span class="pg">personal guide</span> po spotkaniu</div>
-            <button class="btn" type="button" data-buy="konsultacja · kobieta">kup konsultację</button>
-            <p class="note">wybierz termin, który ci pasuje. konsultacja do niczego cię nie zobowiązuje – to po prostu nasz wspólny start i pierwszy krok, od którego zaczynamy każdą kolejną usługę.</p>
-          </div>
-        </aside>
-      </div>
-    </div>
-
-    <!-- mężczyzna -->
-    <div class="gender-panel" id="g-m">
-      <div class="consult">
-        <div>
           <span class="tag">bestseller · zacznij tutaj</span>
-          <h3 class="mid wide">konsultacja</h3>
-          <div style="margin-top:28px">
-            <p>półtorej godziny na google meet, po których wiesz, co robić ze swoim wizerunkiem. zanim zaproponuję ci zakupy czy przegląd szafy, chcę zrozumieć, w jakich rolach życiowych funkcjonujesz i czy jesteś w procesie zmiany.</p>
-            <p>rozmawiamy konkretnie, bez modowego żargonu i bez namawiania na trendy. sprawdzamy, co w twojej szafie działa, czego brakuje i jak z tego, co już masz, ułożyć gotowe zestawy: do pracy, na spotkania, na weekend i na ważniejsze wyjścia.</p>
-            <p>po konsultacji znamy się już, więc na każdą kolejną usługę umawiasz się ze mną bezpośrednio, bez następnej konsultacji. o kolejnym kroku decydujemy razem. wybierz termin i zaczynamy.</p>
-          </div>
-          <h4>co zyskujesz</h4>
-          <ul>
-            <li>jasność, co ci pasuje i dlaczego</li>
-            <li>pomysły na gotowe zestawy: do pracy, na spotkania, na weekend i na wyjścia</li>
-            <li>porady dopasowane do twojej sylwetki, pracy i stylu życia</li>
-            <li><span class="pg">personal guide</span> z prostymi zasadami na każde zakupy</li>
-            <li>indywidualny plan działania</li>
-            <li>bezpośrednią rezerwację kolejnych usług, bez dodatkowej konsultacji</li>
-            <li>10% zniżki na pierwszy przegląd szafy lub pierwsze zakupy</li>
-          </ul>
-          <h4>dla osób, które chcą</h4>
-          <ul>
-            <li>ubierać się lepiej, ale nie wiedzą, od czego zacząć</li>
-            <li>dopasować wizerunek do nowej roli: awans, własna firma, wystąpienia</li>
-            <li>mieć sprawdzone zestawy i nie myśleć rano, co założyć</li>
-            <li>kupować mniej, ale trafniej</li>
-            <li>czuć się pewnie w tym, w czym chodzą</li>
-            <li>dobrze wyglądać w nowej sylwetce</li>
-          </ul>
-        </div>
-        <aside>
           <div class="buy">
-            <span class="num">(01) konsultacja · mężczyzna</span>
+            <h3 class="wide k-buy">kierunek: styl</h3>
             <div class="price wide">699 zł</div>
-            <div class="facts">1,5 h · spotkanie online · <span class="pg">personal guide</span> po spotkaniu</div>
-            <button class="btn" type="button" data-buy="konsultacja · mężczyzna">kup konsultację</button>
-            <p class="note">wybierz termin, który ci pasuje. konsultacja do niczego cię nie zobowiązuje – to po prostu nasz wspólny start i pierwszy krok, od którego zaczynamy każdą kolejną usługę.</p>
+            <div class="facts">konsultacja online · 90 minut</div>
+            <button class="btn" type="button" data-buy="kierunek: styl · konsultacja online">umów konsultację</button>
+            <p class="note">wybierz termin, który ci odpowiada. konsultacja to pierwszy krok we współpracy. po spotkaniu otrzymasz <span class="pg">personal guide</span> z analizą swojego obecnego stylu i indywidualną ofertę.</p>
           </div>
         </aside>
       </div>
     </div>
 
-    <!-- kolejne kroki (shared, shown after choice) -->
-    <div class="steps" id="steps" hidden>
+    <!-- kolejne kroki -->
+    <div class="steps" id="steps">
       <div class="steps-head">
         <h3 class="mid wide">kolejne kroki</h3>
-        <span class="num">(02)</span>
+        <span class="num">(04)</span>
       </div>
       <p class="unlock">kolejne usługi zostaną dla ciebie odblokowane po konsultacji. najpierw musimy się poznać: twoją historię, styl i to, czego naprawdę potrzebujesz. to jedyny sposób, żeby nasza praca była naprawdę personalna. <strong>nie wszystkie kroki są obowiązkowe</strong>: po konsultacji razem wybieramy tylko te, które mają sens właśnie dla ciebie.</p>
 
@@ -737,7 +742,7 @@
           <span class="num">(a) przegląd szafy online & stacjonarnie</span>
           <div class="price wide">999–2999 zł</div>
           <div class="facts">trzy warianty: mini, maxi i total, zależnie od wielkości szafy · online lub u ciebie w domu</div>
-          <a class="btn" href="#personal">zacznij od konsultacji</a>
+          <a class="btn" href="#kierunek-styl">zacznij od konsultacji</a>
           <p class="note">ta usługa odblokowuje się po konsultacji. po niej rezerwujesz ją bezpośrednio, bez kolejnej konsultacji. koszty dodatkowe (dojazd, krawcowa, zakup ubrań) zawsze osobno.</p>
         </div>
       </aside>
@@ -775,7 +780,7 @@
           <span class="num">(b) zakupy online & stacjonarnie</span>
           <div class="price wide">699–2999 zł</div>
           <div class="facts">online: linki wybrane dla ciebie · stacjonarnie: 4–5 h zakupów razem w warszawie, krakowie lub paryżu</div>
-          <a class="btn" href="#personal">zacznij od konsultacji</a>
+          <a class="btn" href="#kierunek-styl">zacznij od konsultacji</a>
           <p class="note">ta usługa odblokowuje się po konsultacji. po niej rezerwujesz ją bezpośrednio, bez kolejnej konsultacji. koszty dodatkowe (dojazd, krawcowa, zakup ubrań) zawsze osobno.</p>
         </div>
       </aside>
@@ -812,7 +817,7 @@
           <span class="num">(c) stylizowanie okazjonalne</span>
           <div class="price wide">od 999 zł</div>
           <div class="facts">wesele, gala, wystąpienie, wyjazd służbowy · jedna albo kilka okazji</div>
-          <a class="btn" href="#personal">zacznij od konsultacji</a>
+          <a class="btn" href="#kierunek-styl">zacznij od konsultacji</a>
           <p class="note">ta usługa odblokowuje się po konsultacji. po niej rezerwujesz ją bezpośrednio, bez kolejnej konsultacji. koszty dodatkowe (dojazd, krawcowa, zakup ubrań) zawsze osobno.</p>
         </div>
       </aside>
@@ -849,7 +854,7 @@
           <span class="num">(d) zestawy</span>
           <div class="price wide">499–799 zł</div>
           <div class="facts">pakiet 10–20 albo 25–40 zestawów · dodatek do przeglądu szafy lub zakupów</div>
-          <a class="btn" href="#personal">zacznij od konsultacji</a>
+          <a class="btn" href="#kierunek-styl">zacznij od konsultacji</a>
           <p class="note">ta usługa odblokowuje się po konsultacji. po niej rezerwujesz ją bezpośrednio, bez kolejnej konsultacji. koszty dodatkowe (dojazd, krawcowa, zakup ubrań) zawsze osobno.</p>
         </div>
       </aside>
@@ -1083,15 +1088,19 @@
   const pages = ['glowna','personal','warsztaty','e-booki','celebrity','photoshoots','collab','voucher','kontakt','przeglad-szafy','zakupy','stylizowanie-okazjonalne','zestawy'];
   const old = {'#style-guide':'#e-booki','#content':'#collab'};
   if (old[location.hash]) history.replaceState(null, '', old[location.hash]);
+  const spots = {'kierunek-styl':'personal'}; // miejsca wewnątrz zakładki
   function show(){
-    const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'glowna';
+    const h = spots[location.hash.slice(1)] || location.hash.slice(1), id = pages.includes(h) ? h : 'glowna';
     document.querySelectorAll('section.page').forEach(s => s.classList.toggle('on', s.id === id));
     const navId = document.getElementById(id).dataset.parent || id;
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.p === navId));
     document.querySelector('.drop-btn').classList.toggle('on', !!document.querySelector('.drop-menu a.on'));
-    if (id === 'personal' && sessionStorage.getItem('g') && !document.querySelector('.choose button.on[data-g]')) pick(sessionStorage.getItem('g'), false);
   }
-  window.addEventListener('hashchange', () => { if (old[location.hash]) { location.replace(old[location.hash]); return; } show(); window.scrollTo({top:0}); });
+  window.addEventListener('hashchange', () => { if (old[location.hash]) { location.replace(old[location.hash]); return; } show(); if (!toSpot()) window.scrollTo({top:0}); });
+  function toSpot(){ const h = location.hash.slice(1); if (!spots[h]) return false; document.getElementById(h).scrollIntoView(); return true; }
+  window.addEventListener('load', toSpot);
+  // drugie kliknięcie w ten sam link też przewija
+  document.querySelectorAll('a[href="#kierunek-styl"]').forEach(a => a.addEventListener('click', () => { if (location.hash === '#kierunek-styl') toSpot(); }));
 
   // menu „usługi”: najechanie myszką, na telefonie dotknięcie, z klawiatury enter
   const drop = document.getElementById('drop'), dropBtn = drop.querySelector('.drop-btn');
@@ -1106,16 +1115,6 @@
   document.addEventListener('click', e => { if (!drop.contains(e.target)) setDrop(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && drop.classList.contains('open')) { setDrop(false); dropBtn.focus(); } });
 
-  // kobieta / mężczyzna
-  function pick(g, scroll){
-    document.querySelectorAll('.choose button[data-g]').forEach(x => x.classList.toggle('on', x.dataset.g === g));
-    document.querySelectorAll('.gender-panel').forEach(p => p.classList.toggle('on', p.id === 'g-' + g));
-    document.getElementById('steps').hidden = false;
-    document.getElementById('hint').hidden = true;
-    sessionStorage.setItem('g', g);
-    if (scroll) document.getElementById('g-' + g).scrollIntoView({behavior:'smooth', block:'start'});
-  }
-  document.querySelectorAll('.choose button[data-g]').forEach(b => b.addEventListener('click', () => pick(b.dataset.g, true)));
   show();
 
   // e-booki: kobieta / mężczyzna
