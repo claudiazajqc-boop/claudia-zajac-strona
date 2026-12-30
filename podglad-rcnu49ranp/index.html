@@ -42,6 +42,13 @@
   nav{display:flex;gap:28px;flex-wrap:wrap}
   nav a{text-decoration:none;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
   nav a.on,nav a:hover{border-color:var(--ink)}
+  .drop{position:relative}
+  .drop-btn{font:inherit;font-size:15px;line-height:inherit;color:inherit;text-transform:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;cursor:pointer}
+  .drop-btn:after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-3px) rotate(45deg)}
+  .drop-btn.on,.drop-btn:hover,.drop.open .drop-btn{border-color:var(--ink)}
+  .drop-menu{position:absolute;top:100%;left:-18px;z-index:5;min-width:190px;background:var(--cream);border:3px solid var(--ink);padding:10px 18px;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
+  .drop.open .drop-menu{visibility:visible;opacity:1}
+  .drop-menu a{display:block;width:max-content;margin:4px 0}
   .meta{display:flex;justify-content:space-between;font-size:14px;margin-top:18px}
 
   /* hero */
@@ -290,14 +297,18 @@
         <p class="tagline wide">personal &amp; fashion stylist</p>
       </div>
       <nav>
-        <a href="#glowna" data-p="glowna">home</a>
-        <a href="#personal" data-p="personal">personal</a>
+        <a href="#glowna" data-p="glowna">o mnie</a>
+        <div class="drop" id="drop">
+          <button type="button" class="drop-btn" aria-expanded="false" aria-controls="drop-menu">usługi</button>
+          <div class="drop-menu" id="drop-menu">
+            <a href="#personal" data-p="personal">personalne</a>
+            <a href="#celebrity" data-p="celebrity">celebrity</a>
+            <a href="#photoshoots" data-p="photoshoots">photoshoots</a>
+            <a href="#collab" data-p="collab">współprace</a>
+          </div>
+        </div>
         <a href="#warsztaty" data-p="warsztaty">warsztaty</a>
         <a href="#e-booki" data-p="e-booki">e-booki</a>
-        <a href="#celebrity" data-p="celebrity">celebrity</a>
-        <a href="#photoshoots" data-p="photoshoots">photoshoots</a>
-        <a href="#collab" data-p="collab">collab</a>
-        <a href="#voucher" data-p="voucher">voucher</a>
         <a href="#kontakt" data-p="kontakt">kontakt</a>
       </nav>
     </div>
@@ -1029,7 +1040,7 @@
       <div>
         <h2 class="big wide">kontakt</h2>
         <p class="lead">masz nietypowe zlecenie, które nie pasuje do żadnej z usług? a może po prostu masz pytania i chcesz najpierw porozmawiać? napisz do mnie. odpowiadam na każdą wiadomość w ciągu 24h.</p>
-        <p class="lead">jeśli piszesz w sprawie współpracy przy kontencie, zapraszam do formularza w zakładce <a href="#collab">collab</a>.</p>
+        <p class="lead">jeśli piszesz w sprawie współpracy przy kontencie, zapraszam do formularza w zakładce <a href="#collab">współprace</a>.</p>
         <div class="list-num">
           <div><span class="num">styling</span><a href="mailto:styling@claudiazajac.com" style="text-transform:none">styling@claudiazajac.com</a></div>
           <div><span class="num">collab</span><a href="mailto:partnerships@claudiazajac.com" style="text-transform:none">partnerships@claudiazajac.com</a></div>
@@ -1096,9 +1107,23 @@
     document.querySelectorAll('section.page').forEach(s => s.classList.toggle('on', s.id === id));
     const navId = document.getElementById(id).dataset.parent || id;
     document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.p === navId));
+    document.querySelector('.drop-btn').classList.toggle('on', !!document.querySelector('.drop-menu a.on'));
     if (id === 'personal' && sessionStorage.getItem('g') && !document.querySelector('.choose button.on[data-g]')) pick(sessionStorage.getItem('g'), false);
   }
   window.addEventListener('hashchange', () => { if (old[location.hash]) { location.replace(old[location.hash]); return; } show(); window.scrollTo({top:0}); });
+
+  // menu „usługi”: najechanie myszką, na telefonie dotknięcie, z klawiatury enter
+  const drop = document.getElementById('drop'), dropBtn = drop.querySelector('.drop-btn');
+  let byMouse = false;
+  function setDrop(open){ drop.classList.toggle('open', open); dropBtn.setAttribute('aria-expanded', open); }
+  drop.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setDrop(true); });
+  drop.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setDrop(false); });
+  dropBtn.addEventListener('pointerdown', e => { byMouse = e.pointerType === 'mouse'; });
+  dropBtn.addEventListener('click', e => { setDrop((byMouse && e.detail > 0) || !drop.classList.contains('open')); });
+  drop.querySelectorAll('.drop-menu a').forEach(a => a.addEventListener('click', () => setDrop(false)));
+  drop.addEventListener('focusout', e => { if (e.relatedTarget && !drop.contains(e.relatedTarget)) setDrop(false); });
+  document.addEventListener('click', e => { if (!drop.contains(e.target)) setDrop(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drop.classList.contains('open')) { setDrop(false); dropBtn.focus(); } });
 
   // kobieta / mężczyzna
   function pick(g, scroll){
